@@ -1,0 +1,116 @@
+.btn-crear-sala {
+    width: auto;
+    min-width: 280px;
+    padding: 18px 35px;
+    font-size: 1.6rem;
+    border-radius: 15px;
+}
+
+.sala {
+    background-color: white;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    height: 100%;
+}
+
+.sala-header {
+    background-color: var(--kahoot-purple);
+    color: white;
+    padding: 15px 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.sala-body {
+    padding: 20px;
+}
+
+.equipos {
+    display: flex;
+    gap: 15px;
+}
+
+.equipo {
+    width: 50%;
+    padding: 15px;
+    border-radius: 15px;
+    background-color: #f7f7f7;
+    display: flex;
+    flex-direction: column;
+}
+
+.equipo h6 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.jugadores {
+    flex-grow: 1;
+    min-height: 80px;
+}
+
+.jugador {
+    background-color: white;
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.avatar {
+    margin-right: 5px;
+}
+
+.btn-unirse {
+    border: none;
+    border-bottom: 3px solid #1f6f09;
+    background-color: #26890c;
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.btn-unirse:hover {
+    background-color: #1f6f09;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.modal-kahoot {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-kahoot-header {
+    background-color: var(--kahoot-purple);
+    color: white;
+    border-bottom: none;
+}
+
+.input-kahoot {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 500;
+}
+
+.input-kahoot:focus {
+    border-color: var(--kahoot-purple);
+    box-shadow: 0 0 0 3px rgba(70, 23, 143, 0.15);
+}
+
+.jugador-host {
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 600;
+}
