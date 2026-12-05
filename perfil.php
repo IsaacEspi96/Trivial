@@ -55,24 +55,24 @@
                         <div class="foto-container">
 
                             <img id="fotoPerfil"
-                                 src="img/avatars/defaultProfile.jpeg"
-                                 alt="Foto de perfil"
-                                 class="avatar rounded-circle">
+                                src="img/avatars/defaultProfile.jpeg"
+                                alt="Foto de perfil"
+                                class="avatar rounded-circle">
 
                             <!-- Botón lápiz -->
                             <button type="button"
-                                    class="btn-foto"
-                                    onclick="seleccionarFoto()"
-                                    title="Cambiar foto de perfil"
-                                    aria-label="Cambiar foto de perfil">
+                                class="btn-foto"
+                                onclick="seleccionarFoto()"
+                                title="Cambiar foto de perfil"
+                                aria-label="Cambiar foto de perfil">
                                 <i class="bi bi-pencil-fill"></i>
                             </button>
 
                             <!-- Input oculto -->
                             <input type="file"
-                                   id="inputFoto"
-                                   accept="image/*"
-                                   hidden>
+                                id="inputFoto"
+                                accept="image/*"
+                                hidden>
 
                         </div>
 
@@ -84,22 +84,22 @@
                             </label>
 
                             <input type="text"
-                                   id="nuevoNombre"
-                                   class="form-control mb-3"
-                                   placeholder="Escribe tu nuevo nombre">
+                                id="nuevoNombre"
+                                class="form-control mb-3"
+                                placeholder="Escribe tu nuevo nombre">
 
                             <div class="d-flex justify-content-center gap-2">
 
                                 <button type="button"
-                                        class="btn-perfil-cambiar"
-                                        onclick="cambiarNombre()">
+                                    class="btn-perfil-cambiar"
+                                    onclick="cambiarNombre()">
                                     <i class="bi bi-check-lg"></i>
                                     Cambiar nombre
                                 </button>
 
                                 <button type="button"
-                                        class="btn-perfil-borrar"
-                                        onclick="borrarNombre()">
+                                    class="btn-perfil-borrar"
+                                    onclick="borrarNombre()">
                                     <i class="bi bi-x-lg"></i>
                                     Borrar
                                 </button>
@@ -141,9 +141,9 @@
                             <!-- CREAR PREGUNTA -->
                             <div class="text-center mt-4">
                                 <button type="button"
-                                        class="btn btn-play-kahoot"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#modalCrearPregunta">
+                                    class="btn btn-play-kahoot"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalCrearPregunta">
                                     <i class="bi bi-plus-circle-fill"></i>
                                     Crear pregunta
                                 </button>
@@ -163,10 +163,10 @@
 
     <!-- MODAL CREAR PREGUNTA -->
     <div class="modal fade"
-         id="modalCrearPregunta"
-         tabindex="-1"
-         aria-labelledby="modalCrearPreguntaLabel"
-         aria-hidden="true">
+        id="modalCrearPregunta"
+        tabindex="-1"
+        aria-labelledby="modalCrearPreguntaLabel"
+        aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered">
 
@@ -178,9 +178,9 @@
                         Crear pregunta
                     </h5>
                     <button type="button"
-                            class="btn-close btn-close-white"
-                            data-bs-dismiss="modal"
-                            aria-label="Cerrar">
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
                     </button>
                 </div>
 
@@ -195,11 +195,11 @@
                                 Pregunta
                             </label>
                             <textarea id="pregunta"
-                                      name="pregunta"
-                                      class="form-control input-kahoot"
-                                      rows="3"
-                                      placeholder="Escribe aquí la pregunta..."
-                                      required></textarea>
+                                name="pregunta"
+                                class="form-control input-kahoot"
+                                rows="3"
+                                placeholder="Escribe aquí la pregunta..."
+                                required></textarea>
                         </div>
 
                         <!-- CATEGORÍA -->
@@ -209,9 +209,9 @@
                                 Categoría
                             </label>
                             <select id="idCategoria"
-                                    name="idCategoria"
-                                    class="form-select input-kahoot"
-                                    required>
+                                name="idCategoria"
+                                class="form-select input-kahoot"
+                                required>
                                 <option value="">Selecciona una categoría</option>
                             </select>
                         </div>
@@ -223,11 +223,11 @@
                                 Respuesta correcta
                             </label>
                             <input type="text"
-                                   id="respuestaCorrecta"
-                                   name="respuestaCorrecta"
-                                   class="form-control input-kahoot"
-                                   placeholder="Escribe la respuesta correcta..."
-                                   required>
+                                id="respuestaCorrecta"
+                                name="respuestaCorrecta"
+                                class="form-control input-kahoot"
+                                placeholder="Escribe la respuesta correcta..."
+                                required>
                         </div>
 
                         <!-- RESPUESTAS INCORRECTAS -->
@@ -238,25 +238,25 @@
                             </label>
 
                             <input type="text"
-                                   id="respuestaIncorrecta1"
-                                   name="respuestaIncorrecta1"
-                                   class="form-control input-kahoot mb-2"
-                                   placeholder="Respuesta incorrecta 1"
-                                   required>
+                                id="respuestaIncorrecta1"
+                                name="respuestaIncorrecta1"
+                                class="form-control input-kahoot mb-2"
+                                placeholder="Respuesta incorrecta 1"
+                                required>
 
                             <input type="text"
-                                   id="respuestaIncorrecta2"
-                                   name="respuestaIncorrecta2"
-                                   class="form-control input-kahoot mb-2"
-                                   placeholder="Respuesta incorrecta 2"
-                                   required>
+                                id="respuestaIncorrecta2"
+                                name="respuestaIncorrecta2"
+                                class="form-control input-kahoot mb-2"
+                                placeholder="Respuesta incorrecta 2"
+                                required>
 
                             <input type="text"
-                                   id="respuestaIncorrecta3"
-                                   name="respuestaIncorrecta3"
-                                   class="form-control input-kahoot"
-                                   placeholder="Respuesta incorrecta 3"
-                                   required>
+                                id="respuestaIncorrecta3"
+                                name="respuestaIncorrecta3"
+                                class="form-control input-kahoot"
+                                placeholder="Respuesta incorrecta 3"
+                                required>
                         </div>
 
                     </form>
@@ -281,10 +281,8 @@
 
     </div>
 
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Tu JavaScript -->
+    <script src="js/utilidades.js"></script>
     <script src="js/perfil.js"></script>
     <script src="js/cabecera.js"></script>
 </body>

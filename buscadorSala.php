@@ -12,12 +12,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/buscadorSala.css">
-        <script src="js/jquery-4.0.0.min.js"></script>
+    <script src="js/jquery-4.0.0.min.js"></script>
 </head>
 
 <body>
 
-       <header id="cabecera-container"></header>
+    <header id="cabecera-container"></header>
 
     <main class="container py-4">
 
@@ -102,9 +102,10 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utilidades.js"></script>
     <script src="js/sala.js"></script>
     <script src="js/buscadorSala.js"></script>
-     <script src="js/cabecera.js"></script>
+    <script src="js/cabecera.js"></script>
 
 
 </body>

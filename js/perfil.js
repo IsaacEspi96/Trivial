@@ -1,201 +1,116 @@
-$.ajax({
-  method: "POST",
-  url: "controladores/controladorUsuario.php",
-  data: {
-    orden: "mostrarEstadisticas",
-  },
-}).done(function (respuesta) {
-  respuesta = JSON.parse(respuesta);
+peticion("controladorUsuario", { orden: "mostrarEstadisticas" }).done(function (respuesta) {
   if (respuesta.error) {
     mostrarAviso(respuesta.error);
-  } else {
-    $("#victorias").text(respuesta.victorias);
-    $("#derrotas").text(respuesta.derrotas);
-    $("#aciertos").text(respuesta.aciertos);
+    return;
   }
+  $("#victorias").text(respuesta.victorias);
+  $("#derrotas").text(respuesta.derrotas);
+  $("#aciertos").text(respuesta.aciertos);
 });
 
 function cambiarNombre() {
-  let nuevoNombre = $("#nuevoNombre").val().trim();
+  const nombre = $("#nuevoNombre").val().trim();
 
-  if (nuevoNombre === "") {
-    return;
-  }
+  if (!nombre) return;
 
-  $.ajax({
-    method: "POST",
-    url: "controladores/controladorUsuario.php",
-    data: {
-      nombreUsuario: nuevoNombre,
-      orden: "cambiarNombre",
-    },
-  }).done(function (respuesta) {
-    respuesta = JSON.parse(respuesta);
-    if (respuesta.error) {
-      mostrarAviso(respuesta.error);
-    } else {
-      $("#nombre").text(respuesta.nombreUsuario);
+  peticion("controladorUsuario", { orden: "cambiarNombre", nombreUsuario: nombre })
+    .done(function (respuesta) {
+      if (respuesta.error) {
+        mostrarAviso(respuesta.error);
+        return;
+      }
       $("#nuevoNombre").val("");
       comprobarSesion();
-    }
-    
-  });
+    })
+    .fail(() => mostrarAviso("No se pudo cambiar el nombre."));
 }
 
 function borrarNombre() {
-  document.getElementById("nuevoNombre").value = "";
+  $("#nuevoNombre").val("");
 }
 
 function seleccionarFoto() {
-  $("#inputFoto").click();
- 
+  $("#inputFoto").trigger("click");
 }
 
-$("#inputFoto").change(function () {
-  let archivo = this.files[0];
+$("#inputFoto").on("change", function () {
+  const archivo = this.files[0];
+  this.value = "";
 
-  if (!archivo) {
-    return;
-  }
-  
+  if (!archivo) return;
+
   if (!archivo.type.startsWith("image/")) {
     mostrarAviso("El archivo seleccionado no es una imagen.");
-    $("#inputFoto").val("");
     return;
   }
 
-  let datos = new FormData();
-  datos.append("avatar", archivo);
+  const datos = new FormData();
   datos.append("orden", "cambiarAvatar");
+  datos.append("avatar", archivo);
 
-  $.ajax({
-    method: "POST",
-    url: "controladores/controladorUsuario.php",
-    data: datos,
-    processData: false,
-    contentType: false,
-  }).done(function (respuesta) {
-    respuesta = JSON.parse(respuesta);
-    if (respuesta.error) {
-      mostrarAviso(respuesta.error);
-    } else {
-      $("#fotoPerfil").attr(
-        "src",
-        respuesta.avatar + "?t=" + new Date().getTime()
-      );
+  peticion("controladorUsuario", datos)
+    .done(function (respuesta) {
+      if (respuesta.error) {
+        mostrarAviso(respuesta.error);
+        return;
+      }
       comprobarSesion();
-    }
-  });
+    })
+    .fail(() => mostrarAviso("No se pudo cambiar la foto."));
 });
 
 $("#modalCrearPregunta").on("show.bs.modal", function () {
-  const selectCategoria = $("#idCategoria");
+  const $categorias = $("#idCategoria").html('<option value="">Selecciona una categoría</option>');
 
-  selectCategoria.empty();
-
-  selectCategoria.append('<option value="">Selecciona una categoría</option>');
-
-  $.ajax({
-    url: "controladores/controladorCategoria.php",
-    type: "POST",
-    dataType: "json",
-
-    data: {
-      orden: "listarCategorias",
-    },
-
-    success: function (respuesta) {
-
+  peticion("controladorCategoria", { orden: "listarCategorias" })
+    .done(function (respuesta) {
       if (respuesta.error) {
         mostrarAviso(respuesta.error);
         return;
       }
-
-      $.each(respuesta, function (index, categoria) {
-        selectCategoria.append(
-          $("<option>", {
-            value: categoria.idCategoria,
-            text: categoria.nombreCategoria,
-          })
-        );
+      respuesta.forEach(function (categoria) {
+        $categorias.append($("<option>", { value: categoria.idCategoria, text: categoria.nombreCategoria }));
       });
-    },
-
-    error: function (xhr, status, error) {
-      console.error("Error al cargar las categorías:", error);
-      console.error("Respuesta del servidor:", xhr.responseText);
-      mostrarAviso("No se han podido cargar las categorías.");
-    },
-  });
+    })
+    .fail(() => mostrarAviso("No se han podido cargar las categorías."));
 });
 
-$("#formCrearPregunta").on("submit", function (e) {
-  e.preventDefault();
+$("#formCrearPregunta").on("submit", function (evento) {
+  evento.preventDefault();
 
-  const boton = $("#btnCrearPregunta");
+  const formulario = this;
+  const datos = { orden: "crearPregunta", idCategoria: $("#idCategoria").val() };
+  const campos = {
+    nombrePregunta: "#pregunta",
+    respuestaCorrecta: "#respuestaCorrecta",
+    respuestaIncorrecta1: "#respuestaIncorrecta1",
+    respuestaIncorrecta2: "#respuestaIncorrecta2",
+    respuestaIncorrecta3: "#respuestaIncorrecta3",
+  };
 
-  const pregunta = $("#pregunta").val().trim();
-  const respuestaCorrecta = $("#respuestaCorrecta").val().trim();
-  const respuestaIncorrecta1 = $("#respuestaIncorrecta1").val().trim();
-  const respuestaIncorrecta2 = $("#respuestaIncorrecta2").val().trim();
-  const respuestaIncorrecta3 = $("#respuestaIncorrecta3").val().trim();
+  for (const [nombre, selector] of Object.entries(campos)) {
+    datos[nombre] = $(selector).val().trim();
 
-  if (
-    pregunta === "" ||
-    respuestaCorrecta === "" ||
-    respuestaIncorrecta1 === "" ||
-    respuestaIncorrecta2 === "" ||
-    respuestaIncorrecta3 === ""
-  ) {
-    mostrarAviso("Todos los campos son obligatorios.");
-    return;
+    if (!datos[nombre]) {
+      mostrarAviso("Todos los campos son obligatorios.");
+      return;
+    }
   }
 
-  boton.prop("disabled", true);
-  boton.text("Creando pregunta...");
+  const $boton = $("#btnCrearPregunta");
+  const textoOriginal = $boton.html();
+  $boton.prop("disabled", true).text("Creando pregunta...");
 
-  $.ajax({
-    url: "controladores/controladorPregunta.php",
-    type: "POST",
-    dataType: "json",
-    data: {
-      orden: "crearPregunta",
-      idCategoria: $("#idCategoria").val(),
-      nombrePregunta: pregunta,
-      respuestaCorrecta: respuestaCorrecta,
-      respuestaIncorrecta1: respuestaIncorrecta1,
-      respuestaIncorrecta2: respuestaIncorrecta2,
-      respuestaIncorrecta3: respuestaIncorrecta3,
-    },
-
-    success: function (respuesta) {
-
+  peticion("controladorPregunta", datos)
+    .done(function (respuesta) {
       if (respuesta.error) {
         mostrarAviso(respuesta.error);
-        boton.prop("disabled", false);
-        boton.text("Crear pregunta");
         return;
       }
-
-      if (respuesta.exito) {
-
-        $("#modalCrearPregunta").modal("hide");
-        $("#formCrearPregunta")[0].reset();
-
-        boton.prop("disabled", false);
-        boton.text("Crear pregunta");
-
-        mostrarAviso("La pregunta ha sido creada correctamente", "exito");
-      }
-    },
-
-    error: function (xhr, status, error) {
-      console.error("Error al crear la pregunta:", error);
-      console.error("Respuesta del servidor:", xhr.responseText);
-      mostrarAviso("No se ha podido crear la pregunta.");
-
-      boton.prop("disabled", false);
-      boton.text("Crear pregunta");
-    },
-  });
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("modalCrearPregunta")).hide();
+      formulario.reset();
+      mostrarAviso("La pregunta ha sido creada correctamente", "exito");
+    })
+    .fail(() => mostrarAviso("No se ha podido crear la pregunta."))
+    .always(() => $boton.prop("disabled", false).html(textoOriginal));
 });
