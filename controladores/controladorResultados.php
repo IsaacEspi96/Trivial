@@ -30,7 +30,19 @@ switch ($orden) {
         try {
             $modelo = new PartidaModelo($conexion);
 
-            if ($modelo->estaTerminada($idPartida)) {
+            $consulta = $conexion->prepare(
+                "SELECT fechaFin, TIMESTAMPDIFF(MINUTE, fechaInicio, NOW()) AS minutos
+                 FROM partida WHERE idPartida = :id"
+            );
+            $consulta->execute([':id' => $idPartida]);
+            $partida = $consulta->fetch(PDO::FETCH_ASSOC);
+
+            if (!$partida) {
+                echo json_encode(['error' => 'La partida no existe.']);
+                break;
+            }
+
+            if ($partida['fechaFin'] !== null) {
                 echo json_encode(['terminada' => true]);
                 break;
             }
@@ -54,7 +66,8 @@ switch ($orden) {
             $totalRespuestas = (int)$stmt->fetchColumn();
 
             $esperadas = $totalJugadores * $modelo->contarPreguntas($idPartida);
-            $terminada = $esperadas > 0 && $totalRespuestas >= $esperadas;
+            $tiempoAgotado = $partida['minutos'] !== null && $partida['minutos'] >= 5;
+            $terminada = $esperadas > 0 && ($totalRespuestas >= $esperadas || $tiempoAgotado);
 
             if ($terminada) {
                 $conexion->beginTransaction();
@@ -95,61 +108,6 @@ switch ($orden) {
             }
 
             echo json_encode(['terminada' => $terminada]);
-        } catch (PDOException $e) {
-            if ($conexion->inTransaction()) {
-                $conexion->rollBack();
-            }
-            echo json_encode(['error' => $e->getMessage()]);
-        }
-        break;
-
-    case 'registrarSalidaUsuario':
-        try {
-            $idUsuario = (int)$_SESSION['idUsuario'];
-            $conexion->beginTransaction();
-
-            $stmtSalir = $conexion->prepare("DELETE FROM equipoxusuario WHERE idUsuario = :idUsuario");
-            $stmtSalir->execute([':idUsuario' => $idUsuario]);
-
-            $stmtContarQuedan = $conexion->prepare("
-                SELECT COUNT(exu.idUsuario) 
-                FROM equipoxpartida exp
-                INNER JOIN equipoxusuario exu ON exp.idEquipo = exu.idEquipo
-                WHERE exp.idPartida = :idPartida
-            ");
-            $stmtContarQuedan->execute([':idPartida' => $idPartida]);
-            $jugadoresRestantes = (int)$stmtContarQuedan->fetchColumn();
-
-            if ($jugadoresRestantes === 0) {
-                $stmtBorrarRespuestas = $conexion->prepare("
-                    DELETE ra FROM respuestaalmacenada ra
-                    INNER JOIN partidaxpregunta pxp ON ra.idPartidaxPregunta = pxp.idPartidaxPregunta
-                    WHERE pxp.idPartida = :idPartida
-                ");
-                $stmtBorrarRespuestas->execute([':idPartida' => $idPartida]);
-
-                $stmtBorrarPreguntas = $conexion->prepare("DELETE FROM partidaxpregunta WHERE idPartida = :idPartida");
-                $stmtBorrarPreguntas->execute([':idPartida' => $idPartida]);
-
-                $stmtObtenerEquipos = $conexion->prepare("SELECT idEquipo FROM equipoxpartida WHERE idPartida = :idPartida");
-                $stmtObtenerEquipos->execute([':idPartida' => $idPartida]);
-                $equiposDeLaPartida = $stmtObtenerEquipos->fetchAll(PDO::FETCH_COLUMN);
-
-                $stmtBorrarEquiposPartida = $conexion->prepare("DELETE FROM equipoxpartida WHERE idPartida = :idPartida");
-                $stmtBorrarEquiposPartida->execute([':idPartida' => $idPartida]);
-
-                if (!empty($equiposDeLaPartida)) {
-                    $inQuery = implode(',', array_fill(0, count($equiposDeLaPartida), '?'));
-                    $stmtBorrarEquiposFisicos = $conexion->prepare("DELETE FROM equipo WHERE idEquipo IN ($inQuery)");
-                    $stmtBorrarEquiposFisicos->execute($equiposDeLaPartida);
-                }
-
-                $stmtBorrarSala = $conexion->prepare("DELETE FROM partida WHERE idPartida = :idPartida");
-                $stmtBorrarSala->execute([':idPartida' => $idPartida]);
-            }
-
-            $conexion->commit();
-            echo json_encode(['exito' => true, 'usuarios_quedan' => $jugadoresRestantes]);
         } catch (PDOException $e) {
             if ($conexion->inTransaction()) {
                 $conexion->rollBack();

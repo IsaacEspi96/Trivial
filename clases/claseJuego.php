@@ -81,7 +81,8 @@ class Juego
             if ((int)$cuenta->fetchColumn() === 0) {
 
                 // Solo preguntas que tengan alguna respuesta marcada como correcta
-                $elegidas = $conexion->query("
+                $elegidas = $conexion->query(
+                    "
                     SELECT p.idPregunta
                     FROM pregunta p
                     WHERE EXISTS (
@@ -139,7 +140,8 @@ class Juego
 
         try {
             // 1. Las preguntas, siempre en el mismo orden para todos los jugadores
-            $consulta = $conexion->prepare("
+            $consulta = $conexion->prepare(
+                "
                 SELECT
                     pxp.idPartidaxPregunta,
                     p.idPregunta,
@@ -230,19 +232,24 @@ class Juego
      *  - el usuario no ha respondido ya esa pregunta
      */
     public static function registrarRespuesta(
-    $idPartida,
-    $idUsuario,
-    $idPartidaxPregunta,
-    $idRespuesta,
-    $tiempoRespuesta
-)
-    {
+        $idPartida,
+        $idUsuario,
+        $idPartidaxPregunta,
+        $idRespuesta,
+        $tiempoRespuesta
+    ) {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
         }
 
         try {
+            $consulta = $conexion->prepare("SELECT fechaFin FROM partida WHERE idPartida = :idPartida");
+            $consulta->execute([':idPartida' => $idPartida]);
+            if ($consulta->fetchColumn() !== null) {
+                return ['error' => 'La partida ya ha terminado.', 'terminada' => true];
+            }
+
             // 1. La pregunta tiene que ser de esta partida
             $consulta = $conexion->prepare("
                 SELECT idPregunta

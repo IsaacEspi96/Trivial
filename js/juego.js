@@ -114,7 +114,6 @@ function mostrarPregunta() {
 
 // 3. El usuario pulsa una respuesta: se guarda y se enseña si ha acertado
 function responder($botonPulsado) {
-
   if (bloqueado) {
     return;
   }
@@ -125,28 +124,13 @@ function responder($botonPulsado) {
 
   const pregunta = preguntas[indice];
 
-  const idRespuesta = parseInt(
-    $botonPulsado.attr("data-id-respuesta"),
-    10
-  );
+  const idRespuesta = parseInt($botonPulsado.attr("data-id-respuesta"), 10);
 
   console.log("PREGUNTA ACTUAL:", pregunta);
-  console.log(
-    "idPartidaxPregunta:",
-    pregunta.idPartidaxPregunta
-  );
-  console.log(
-    "idRespuesta:",
-    idRespuesta
-  );
-  console.log(
-    "tiempoRespuesta:",
-    tiempoRespuesta
-  );
-  console.log(
-    "idPartida:",
-    idPartida
-  );
+  console.log("idPartidaxPregunta:", pregunta.idPartidaxPregunta);
+  console.log("idRespuesta:", idRespuesta);
+  console.log("tiempoRespuesta:", tiempoRespuesta);
+  console.log("idPartida:", idPartida);
 
   $("#respuestas").addClass("bloqueado");
 
@@ -160,19 +144,19 @@ function responder($botonPulsado) {
       idPartida: idPartida,
       idPartidaxPregunta: pregunta.idPartidaxPregunta,
       idRespuesta: idRespuesta,
-      tiempoRespuesta: tiempoRespuesta
+      tiempoRespuesta: tiempoRespuesta,
     },
 
     success: function (datos) {
-
       console.log("RESPUESTA DEL SERVIDOR:", datos);
 
       if (datos.error) {
+        if (datos.terminada) {
+          irAResultados();
+          return;
+        }
 
-        $("#feedback")
-          .text(datos.error)
-          .removeClass("ok")
-          .addClass("ko");
+        $("#feedback").text(datos.error).removeClass("ok").addClass("ko");
 
         $("#respuestas").removeClass("bloqueado");
 
@@ -183,66 +167,41 @@ function responder($botonPulsado) {
 
       pregunta.respondida = true;
 
-      mostrarFeedback(
-        $botonPulsado,
-        datos
-      );
+      mostrarFeedback($botonPulsado, datos);
 
       setTimeout(function () {
-
-        if (
-          datos.terminada ||
-          indice >= preguntas.length - 1
-        ) {
+        if (datos.terminada || indice >= preguntas.length - 1) {
           terminar();
         } else {
-
           indice++;
 
-          $("#respuestas")
-            .removeClass("bloqueado");
+          $("#respuestas").removeClass("bloqueado");
 
           mostrarPregunta();
         }
-
       }, PAUSA_FEEDBACK);
     },
 
     error: function (xhr, status, error) {
+      console.error("ERROR AJAX RESPONDER");
 
-      console.error(
-        "ERROR AJAX RESPONDER"
-      );
+      console.error("HTTP:", xhr.status);
 
-      console.error(
-        "HTTP:",
-        xhr.status
-      );
+      console.error("ERROR:", error);
 
-      console.error(
-        "ERROR:",
-        error
-      );
-
-      console.error(
-        "RESPUESTA:",
-        xhr.responseText
-      );
+      console.error("RESPUESTA:", xhr.responseText);
 
       $("#feedback")
-        .text(
-          "No se pudo guardar la respuesta. Inténtalo de nuevo."
-        )
+        .text("No se pudo guardar la respuesta. Inténtalo de nuevo.")
         .removeClass("ok")
         .addClass("ko");
 
       $("#respuestas").removeClass("bloqueado");
 
       bloqueado = false;
-    }
+    },
   });
 }
-
 
 // Marca la respuesta correcta en verde y atenúa el resto
 function mostrarFeedback($botonPulsado, datos) {

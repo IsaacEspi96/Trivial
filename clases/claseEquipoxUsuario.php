@@ -60,7 +60,7 @@ class EquipoxUsuario
             ];
         }
     }
-    
+
     public function obtenerSalaUsuario($idUsuario)
     {
         $conexion = conexionBD();
@@ -71,19 +71,13 @@ class EquipoxUsuario
 
         try {
 
-            $sql = "
-            SELECT
-                exu.idEquipo,
-                exp.idPartida
-            FROM equipoxusuario exu
-
-            INNER JOIN equipoxpartida exp
-                ON exu.idEquipo = exp.idEquipo
-
-            WHERE exu.idUsuario = :idUsuario
-
-            LIMIT 1
-        ";
+            $sql = "SELECT exu.idEquipo, exp.idPartida
+                    FROM equipoxusuario exu
+                    INNER JOIN equipoxpartida exp ON exu.idEquipo = exp.idEquipo
+                    INNER JOIN partida p ON p.idPartida = exp.idPartida
+                    WHERE exu.idUsuario = :idUsuario AND p.fechaFin IS NULL
+                    ORDER BY exp.idPartida DESC
+                    LIMIT 1";
 
             $consulta = $conexion->prepare($sql);
 
@@ -129,10 +123,16 @@ class EquipoxUsuario
         try {
 
             // 1. Averiguamos el equipo y la partida del usuario
-            $sql = "SELECT exu.idEquipo, exp.idPartida, p.idUsuario AS idHost FROM equipoxusuario exu INNER JOIN equipoxpartida exp ON exu.idEquipo = exp.idEquipo INNER JOIN partida p ON exp.idPartida = p.idPartida WHERE exu.idUsuario = :idUsuario LIMIT 1";
+            $sql = "SELECT exu.idEquipo, exp.idPartida, p.idUsuario AS idHost, p.fechaInicio
+                    FROM equipoxusuario exu
+                    INNER JOIN equipoxpartida exp ON exu.idEquipo = exp.idEquipo
+                    INNER JOIN partida p ON exp.idPartida = p.idPartida
+                    WHERE exu.idUsuario = :idUsuario AND p.fechaFin IS NULL
+                    ORDER BY exp.idPartida DESC
+                    LIMIT 1";
 
             $consulta = $conexion->prepare($sql);
-            $consulta->bindParam(':idUsuario',$idUsuario, PDO::PARAM_INT);
+            $consulta->bindParam(':idUsuario', $idUsuario, PDO::PARAM_INT);
             $consulta->execute();
 
             $datosSala = $consulta->fetch(PDO::FETCH_ASSOC);
@@ -142,6 +142,10 @@ class EquipoxUsuario
                 return [
                     'error' => 'No perteneces a ninguna sala.'
                 ];
+            }
+
+            if ($datosSala['fechaInicio'] !== null) {
+                return ['error' => 'La partida ya ha empezado, no se puede abandonar.'];
             }
 
             $idEquipo = (int)$datosSala['idEquipo'];
@@ -189,7 +193,7 @@ class EquipoxUsuario
                 $sqlEquipoxPartida = "DELETE FROM equipoxpartida WHERE idPartida = :idPartida";
 
                 $consultaEquipoxPartida = $conexion->prepare($sqlEquipoxPartida);
-                $consultaEquipoxPartida->bindParam(':idPartida', $idPartida,PDO::PARAM_INT);
+                $consultaEquipoxPartida->bindParam(':idPartida', $idPartida, PDO::PARAM_INT);
                 $consultaEquipoxPartida->execute();
 
                 /*
@@ -207,7 +211,7 @@ class EquipoxUsuario
                     $consultaEliminarEquipos->execute($equipos);
                 }
 
-            /*
+                /*
              * 6. Eliminamos las relaciones
              * entre preguntas y partida.
              */
@@ -240,11 +244,9 @@ class EquipoxUsuario
          * 7. Si NO es el host, simplemente abandona
          * su relación con el equipo.
          */
-            $sqlSalir = "DELETE FROM equipoxusuario WHERE idUsuario = :idUsuario";
-
+            $sqlSalir = "DELETE FROM equipoxusuario WHERE idUsuario = :idUsuario AND idEquipo = :idEquipo";
             $consultaSalir = $conexion->prepare($sqlSalir);
-            $consultaSalir->bindParam(':idUsuario', $idUsuario, PDO::PARAM_INT);
-            $consultaSalir->execute();
+            $consultaSalir->execute([':idUsuario' => $idUsuario, ':idEquipo' => $idEquipo]);
 
             $conexion->commit();
 

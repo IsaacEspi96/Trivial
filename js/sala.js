@@ -79,6 +79,11 @@ function cargarSalaCompleta(idPartida) {
         return;
       }
 
+      if (partida.fechaInicio) {
+        window.location.href = "juego.php?idPartida=" + idPartida;
+        return;
+      }
+
       cargarInformacionSalaCompleta(partida);
     },
 

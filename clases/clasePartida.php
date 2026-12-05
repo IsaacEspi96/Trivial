@@ -27,7 +27,7 @@ class Partida
         $this->fechaFin = $fechaFin;
     }
 
-   
+
     public function insertar()
     {
         $conexion = conexionBD();
@@ -51,13 +51,14 @@ class Partida
         }
     }
 
-    public function listar(){   
+    public function listar()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
         }
         try {
-            $consulta = $conexion->prepare("SELECT * FROM partida");
+            $consulta = $conexion->prepare("SELECT * FROM partida WHERE fechaInicio IS NULL AND fechaFin IS NULL");
             $consulta->execute();
             return $consulta->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $error) {
@@ -68,7 +69,8 @@ class Partida
         }
     }
 
-    public function buscar(){    
+    public function buscar()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -86,8 +88,9 @@ class Partida
         }
     }
 
-    
-    public function editar(){ 
+
+    public function editar()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -110,7 +113,8 @@ class Partida
         }
     }
 
-    public function eliminar(){    
+    public function eliminar()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -131,46 +135,46 @@ class Partida
         }
     }
 
-   
-public function iniciarPartida()
-{
-    $conexion = conexionBD();
 
-    if (is_array($conexion)) {
-        return $conexion;
-    }
+    public function iniciarPartida()
+    {
+        $conexion = conexionBD();
 
-    try {
+        if (is_array($conexion)) {
+            return $conexion;
+        }
 
-        $consulta = $conexion->prepare("
+        try {
+
+            $consulta = $conexion->prepare("
             UPDATE partida
             SET fechaInicio = NOW()
             WHERE idPartida = :idPartida
             AND fechaInicio IS NULL
         ");
 
-        $consulta->bindParam(
-            ":idPartida",
-            $this->idPartida
-        );
+            $consulta->bindParam(
+                ":idPartida",
+                $this->idPartida
+            );
 
-        $consulta->execute();
+            $consulta->execute();
 
-        return [
-            "exito" => "La partida ha comenzado.",
-            "exito_tecnico" => $this->idPartida
-        ];
+            return [
+                "exito" => "La partida ha comenzado.",
+                "exito_tecnico" => $this->idPartida
+            ];
+        } catch (PDOException $error) {
 
-    } catch (PDOException $error) {
-
-        return [
-            "error" => "ERROR REAL: " . $error->getMessage()
-        ];
+            return [
+                "error" => "ERROR REAL: " . $error->getMessage()
+            ];
+        }
     }
-}
 
-    
-    public function finalizar(){  
+
+    public function finalizar()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -191,11 +195,12 @@ public function iniciarPartida()
         }
     }
 
-    
-      //true si la partida ya tiene fecha de fin (fechaFin no es NULL)
-      //Devuelve false si la partida no existe
-     
-    public function estaFinalizada() {   
+
+    //true si la partida ya tiene fecha de fin (fechaFin no es NULL)
+    //Devuelve false si la partida no existe
+
+    public function estaFinalizada()
+    {
         $datos = $this->buscar();
         if (is_array($datos) && isset($datos["error"])) {
             return $datos;
@@ -206,12 +211,13 @@ public function iniciarPartida()
         return $datos["fechaFin"] !== null;
     }
 
-    
-     //Devuelve la partida más reciente del usuario que aún no ha
-     //terminado (fechaFin NULL), o false si no tiene ninguna.
-     //Incluye también las salas que todavía no han empezado.
-     
-    public function partidaEnCursoDeUsuario(){  
+
+    //Devuelve la partida más reciente del usuario que aún no ha
+    //terminado (fechaFin NULL), o false si no tiene ninguna.
+    //Incluye también las salas que todavía no han empezado.
+
+    public function partidaEnCursoDeUsuario()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -229,8 +235,9 @@ public function iniciarPartida()
         }
     }
 
-    
-    public function listarSalasAbiertas() {  
+
+    public function listarSalasAbiertas()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -254,7 +261,8 @@ public function iniciarPartida()
      * Devuelve las preguntas asignadas a la partida, junto con el
      * idPartidaxPregunta (necesario para guardar respuestas después).
      */
-    public function getPreguntas(){
+    public function getPreguntas()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -274,7 +282,8 @@ public function iniciarPartida()
     }
 
 
-    public function asignarPregunta($idPregunta) {  
+    public function asignarPregunta($idPregunta)
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -296,7 +305,8 @@ public function iniciarPartida()
         }
     }
     //Cuenta cuántas preguntas tiene la partida en total. Es la primera mitad de la comprobación "¿ha terminado el usuario de jugar?".
-    public function contarPreguntasAsignadas() {  
+    public function contarPreguntasAsignadas()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -315,7 +325,8 @@ public function iniciarPartida()
         }
     }
 
-    public function contarRespuestasUsuario($idUsuario){   
+    public function contarRespuestasUsuario($idUsuario)
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -341,7 +352,8 @@ public function iniciarPartida()
      * compara cuántas preguntas tiene la partida contra cuántas ha
      * respondido él. (La partida completa se marca con finalizar().)
      */
-    public function estaFinalizadaParaUsuario($idUsuario){   
+    public function estaFinalizadaParaUsuario($idUsuario)
+    {
         $totalPreguntas = $this->contarPreguntasAsignadas();
         if (is_array($totalPreguntas)) {
             return $totalPreguntas;
@@ -356,7 +368,8 @@ public function iniciarPartida()
     /**
      * Partidas creadas por un usuario, de más reciente a más antigua.
      */
-    public function listarDelUsuario(){    
+    public function listarDelUsuario()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -374,7 +387,8 @@ public function iniciarPartida()
         }
     }
 
-    public function preguntaAsignada($idPregunta) { 
+    public function preguntaAsignada($idPregunta)
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
@@ -400,10 +414,11 @@ public function iniciarPartida()
      * Vincula un equipo a esta partida en la tabla intermedia 'equipoxpartida'.
      * Permite registrar qué grupos están participando en este torneo.
      */
-    public function registrarEquipoEnPartida($idEquipo){ 
-        $conexion = conexionBD(); 
+    public function registrarEquipoEnPartida($idEquipo)
+    {
+        $conexion = conexionBD();
         if (is_array($conexion)) {
-            return $conexion; 
+            return $conexion;
         }
         try {
             $consulta = $conexion->prepare("INSERT INTO equipoxpartida (idPartida, idEquipo) VALUES (:idPartida, :idEquipo)");
@@ -427,12 +442,13 @@ public function iniciarPartida()
      * Obtiene todos los equipos que están compitiendo en esta partida.
      * Es útil para mostrar la lista de rivales antes de empezar a responder.
      */
-    public function getEquiposParticipantes(){    
+    public function getEquiposParticipantes()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
         }
-        try {           
+        try {
             $consulta = $conexion->prepare("SELECT  exp.idEquipoxPartida, e.idEquipo, e.nombreEquipo FROM equipoxpartida exp
                 INNER JOIN equipo e  ON exp.idEquipo = e.idEquipo WHERE exp.idPartida = :idPartida ORDER BY e.nombreEquipo ASC");
             $consulta->bindParam(":idPartida", $this->idPartida);
@@ -451,7 +467,8 @@ public function iniciarPartida()
      * Obtiene todos los jugadores reales (Usuarios) que están jugando en esta partida.
      * Utiliza la tabla 'equipoxusuario' en SQL para cruzar los datos.
      */
-    public function getJugadoresDeLaPartida(){   
+    public function getJugadoresDeLaPartida()
+    {
         $conexion = conexionBD();
         if (is_array($conexion)) {
             return $conexion;
