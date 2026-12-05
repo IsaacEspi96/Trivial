@@ -2,18 +2,6 @@
 require __DIR__ . '/../includes/api.php';
 require_once __DIR__ . '/../clases/claseUsuario.php';
 
-function iniciarSesion($usuario)
-{
-    $_SESSION['idUsuario'] = (int)$usuario['idUsuario'];
-    $_SESSION['nombreUsuario'] = $usuario['nombreUsuario'];
-    $_SESSION['avatar'] = $usuario['avatar'];
-}
-
-function cookieRecuerdame($valor, $caducidad)
-{
-    setcookie('recuerdame_token', $valor, ['expires' => $caducidad, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
-}
-
 switch ($_POST['orden'] ?? '') {
     case 'registrarUsuario':
         $nombre = trim($_POST['nombreUsuario'] ?? '');
@@ -45,21 +33,6 @@ switch ($_POST['orden'] ?? '') {
         Usuario::guardarToken($usuario['idUsuario'], $token);
         responder(['exito' => 'Login correcto.']);
 
-    case 'comprobarSesion':
-        if (!isset($_SESSION['idUsuario']) && !empty($_COOKIE['recuerdame_token'])) {
-            $usuario = Usuario::buscarPorCookie($_COOKIE['recuerdame_token']);
-            if ($usuario) {
-                iniciarSesion($usuario);
-            }
-        }
-        if (!isset($_SESSION['idUsuario'])) {
-            responder(['activa' => false]);
-        }
-        responder(['activa' => true, 'usuario' => [
-            'nombreUsuario' => $_SESSION['nombreUsuario'],
-            'avatar' => $_SESSION['avatar']
-        ]]);
-
     case 'cerrarSesion':
         if (isset($_SESSION['idUsuario'])) {
             Usuario::guardarToken($_SESSION['idUsuario'], null);
@@ -71,14 +44,6 @@ switch ($_POST['orden'] ?? '') {
 
     case 'obtenerRanking':
         responder(['exito' => true, 'ranking' => Usuario::ranking(5)]);
-
-    case 'mostrarEstadisticas':
-        $usuario = Usuario::buscarPorId(usuarioConectado());
-        responder([
-            'victorias' => $usuario['victorias'],
-            'derrotas' => $usuario['derrotas'],
-            'aciertos' => $usuario['aciertos']
-        ]);
 
     case 'cambiarNombre':
         $idUsuario = usuarioConectado();

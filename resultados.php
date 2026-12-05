@@ -9,4 +9,8 @@ $partidaTerminada = $partida['fechaFin'] !== null;
 usort($jugadoresFinales, fn($a, $b) => $b['puntos'] <=> $a['puntos']);
 usort($equiposFinales, fn($a, $b) => $b['puntos'] <=> $a['puntos']);
 
+$titulo = 'Trivial - Resultados';
+$estilos = ['resultados'];
+$scripts = ['resultados'];
+
 require __DIR__ . '/vistas/vistaResultados.php';

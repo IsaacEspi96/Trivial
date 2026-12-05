@@ -1,37 +1,26 @@
-peticion("controladorUsuario", { orden: "mostrarEstadisticas" }).done(function (respuesta) {
-  if (respuesta.error) {
-    mostrarAviso(respuesta.error);
-    return;
-  }
-  $("#victorias").text(respuesta.victorias);
-  $("#derrotas").text(respuesta.derrotas);
-  $("#aciertos").text(respuesta.aciertos);
-});
-
-function cambiarNombre() {
+$("#btnCambiarNombre").on("click", function () {
   const nombre = $("#nuevoNombre").val().trim();
 
   if (!nombre) return;
 
-  peticion("controladorUsuario", { orden: "cambiarNombre", nombreUsuario: nombre })
+  peticion("controladorUsuario", {
+    orden: "cambiarNombre",
+    nombreUsuario: nombre,
+  })
     .done(function (respuesta) {
       if (respuesta.error) {
         mostrarAviso(respuesta.error);
         return;
       }
+      $(".nombre-usuario").text(nombre);
       $("#nuevoNombre").val("");
-      comprobarSesion();
     })
     .fail(() => mostrarAviso("No se pudo cambiar el nombre."));
-}
+});
 
-function borrarNombre() {
-  $("#nuevoNombre").val("");
-}
+$("#btnBorrarNombre").on("click", () => $("#nuevoNombre").val(""));
 
-function seleccionarFoto() {
-  $("#inputFoto").trigger("click");
-}
+$("#btnFoto").on("click", () => $("#inputFoto").trigger("click"));
 
 $("#inputFoto").on("change", function () {
   const archivo = this.files[0];
@@ -54,13 +43,15 @@ $("#inputFoto").on("change", function () {
         mostrarAviso(respuesta.error);
         return;
       }
-      comprobarSesion();
+      $(".avatar-usuario").attr("src", `${respuesta.avatar}?t=${Date.now()}`);
     })
     .fail(() => mostrarAviso("No se pudo cambiar la foto."));
 });
 
 $("#modalCrearPregunta").on("show.bs.modal", function () {
-  const $categorias = $("#idCategoria").html('<option value="">Selecciona una categoría</option>');
+  const $categorias = $("#idCategoria").html(
+    '<option value="">Selecciona una categoría</option>',
+  );
 
   peticion("controladorCategoria", { orden: "listarCategorias" })
     .done(function (respuesta) {
@@ -69,7 +60,12 @@ $("#modalCrearPregunta").on("show.bs.modal", function () {
         return;
       }
       respuesta.forEach(function (categoria) {
-        $categorias.append($("<option>", { value: categoria.idCategoria, text: categoria.nombreCategoria }));
+        $categorias.append(
+          $("<option>", {
+            value: categoria.idCategoria,
+            text: categoria.nombreCategoria,
+          }),
+        );
       });
     })
     .fail(() => mostrarAviso("No se han podido cargar las categorías."));
@@ -79,7 +75,10 @@ $("#formCrearPregunta").on("submit", function (evento) {
   evento.preventDefault();
 
   const formulario = this;
-  const datos = { orden: "crearPregunta", idCategoria: $("#idCategoria").val() };
+  const datos = {
+    orden: "crearPregunta",
+    idCategoria: $("#idCategoria").val(),
+  };
   const campos = {
     nombrePregunta: "#pregunta",
     respuestaCorrecta: "#respuestaCorrecta",
@@ -107,7 +106,9 @@ $("#formCrearPregunta").on("submit", function (evento) {
         mostrarAviso(respuesta.error);
         return;
       }
-      bootstrap.Modal.getOrCreateInstance(document.getElementById("modalCrearPregunta")).hide();
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("modalCrearPregunta"),
+      ).hide();
       formulario.reset();
       mostrarAviso("La pregunta ha sido creada correctamente", "exito");
     })

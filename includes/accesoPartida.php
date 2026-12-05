@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/sesion.php';
 require_once __DIR__ . '/../clases/claseSala.php';
 require_once __DIR__ . '/../clases/clasePartida.php';
 

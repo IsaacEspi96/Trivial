@@ -6,17 +6,17 @@ $dotenv->load();
 
 function conexionBD()
 {
-    try {
+    static $pdo = null;
+
+    if ($pdo === null) {
         $servidor = 'mysql:host=' . $_ENV['bDatosServer'] . ';dbname=' . $_ENV['bDatos'] . ';charset=utf8mb4';
         $user = $_ENV['bDatosUser'];
         $password = $_ENV['bDatosPass'];
         $options = array(
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
         );
         $pdo = new PDO($servidor, $user, $password, $options);
-    } catch (PDOException $e) {
-        $resultado = ['error' => 'Error Temporal: No se puede conectar con la base de datos.'];
-        return $resultado;
     }
 
     return $pdo;

@@ -1,15 +1,4 @@
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trivial - Resultados</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/resultados.css">
-    <script src="js/jquery-4.0.0.min.js"></script>
-</head>
+<?php require __DIR__ . '/parciales/head.php'; ?>
 
 <body data-id-partida="<?php echo $idPartida; ?>" data-terminada="<?php echo $partidaTerminada ? '1' : '0'; ?>">
 
@@ -69,12 +58,8 @@
         </table>
 
         <div class="contenedor-boton">
-            <a href="<?php echo $_ENV['urlBase'] ?>" id="btnVolverInicio" class="btn btn-play-kahoot"> <i class="bi bi-arrow-left"></i> Volver al Inicio <i class="bi bi-house-fill"></i> </a>
+            <a href="index.php" id="btnVolverInicio" class="btn btn-play-kahoot"> <i class="bi bi-arrow-left"></i> Volver al Inicio <i class="bi bi-house-fill"></i> </a>
         </div>
     </div>
 
-    <script src="js/utilidades.js"></script>
-    <script src="js/resultados.js"></script>
-</body>
-
-</html>
+    <?php require __DIR__ . '/parciales/pie.php'; ?>
