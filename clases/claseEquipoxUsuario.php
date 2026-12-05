@@ -21,17 +21,53 @@ class EquipoxUsuario
         if (is_array($conexion)) return $conexion;
 
         try {
-            $sql = "INSERT INTO equipoxusuario (idUsuario, idEquipo) VALUES (:idUsuario, :idEquipo)";
-            $consulta = $conexion->prepare($sql);
-            $consulta->bindParam(':idUsuario', $this->idUsuario);
-            $consulta->bindParam(':idEquipo', $this->idEquipo);
-            $consulta->execute();
+            $conexion->beginTransaction();
+
+            $consulta = $conexion->prepare("SELECT idUsuario FROM usuario WHERE idUsuario = :idUsuario FOR UPDATE");
+            $consulta->execute([':idUsuario' => $this->idUsuario]);
+
+            $consulta = $conexion->prepare(
+                "SELECT p.idPartida
+                 FROM equipoxpartida exp
+                 INNER JOIN partida p ON p.idPartida = exp.idPartida
+                 WHERE exp.idEquipo = :idEquipo AND p.fechaInicio IS NULL AND p.fechaFin IS NULL
+                 FOR UPDATE"
+            );
+            $consulta->execute([':idEquipo' => $this->idEquipo]);
+
+            if ($consulta->fetchColumn() === false) {
+                $conexion->rollBack();
+                return ['error' => 'Esa sala ya ha empezado o no existe.'];
+            }
+
+            $consulta = $conexion->prepare(
+                "SELECT COUNT(*)
+                 FROM equipoxusuario exu
+                 INNER JOIN equipoxpartida exp ON exp.idEquipo = exu.idEquipo
+                 INNER JOIN partida p ON p.idPartida = exp.idPartida
+                 WHERE exu.idUsuario = :idUsuario AND p.fechaFin IS NULL"
+            );
+            $consulta->execute([':idUsuario' => $this->idUsuario]);
+
+            if ((int)$consulta->fetchColumn() > 0) {
+                $conexion->rollBack();
+                return ['error' => 'Ya estás en una sala. Recarga la página.'];
+            }
+
+            $consulta = $conexion->prepare("INSERT INTO equipoxusuario (idUsuario, idEquipo) VALUES (:idUsuario, :idEquipo)");
+            $consulta->execute([':idUsuario' => $this->idUsuario, ':idEquipo' => $this->idEquipo]);
+            $id = $conexion->lastInsertId();
+
+            $conexion->commit();
 
             return [
                 'exito' => 'Usuario vinculado al equipo correctamente.',
-                'exito_tecnico' => $conexion->lastInsertId()
+                'exito_tecnico' => $id
             ];
         } catch (PDOException $error) {
+            if ($conexion->inTransaction()) {
+                $conexion->rollBack();
+            }
             return [
                 'error' => 'Ocurrió un error al unir al usuario con el equipo.',
                 'error_tecnico' => $error->getMessage()

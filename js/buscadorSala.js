@@ -444,7 +444,7 @@ $("#btnCrearSala").on("click", function () {
 
     success: function (respuesta) {
       if (respuesta.error) {
-        alert(respuesta.error);
+        mostrarAviso(respuesta.error);
 
         boton
           .prop("disabled", false)
@@ -466,7 +466,7 @@ $("#btnCrearSala").on("click", function () {
         error
       );
 
-      alert(
+      mostrarAviso(
         "No se ha podido crear la sala."
       );
 

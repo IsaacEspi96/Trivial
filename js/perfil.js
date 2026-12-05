@@ -83,7 +83,7 @@ $("#inputFoto").change(function () {
 
   // Comprobamos que sea una imagen
   if (!archivo.type.startsWith("image/")) {
-    alert("El archivo seleccionado no es una imagen.");
+    mostrarAviso("El archivo seleccionado no es una imagen.");
     $("#inputFoto").val("");
     return;
   }
@@ -102,7 +102,7 @@ $("#inputFoto").change(function () {
     console.log(respuesta);
     respuesta = JSON.parse(respuesta);
     if (respuesta.error) {
-      alert(respuesta.error);
+      mostrarAviso(respuesta.error);
     } else {
       // Actualizamos la imagen en la página de perfil sin recargar
       $("#fotoPerfil").attr(
@@ -143,7 +143,7 @@ $("#modalCrearPregunta").on("show.bs.modal", function () {
       console.log("Categorías:", respuesta);
 
       if (respuesta.error) {
-        alert(respuesta.error);
+        mostrarAviso(respuesta.error);
         return;
       }
 
@@ -160,7 +160,7 @@ $("#modalCrearPregunta").on("show.bs.modal", function () {
     error: function (xhr, status, error) {
       console.error("Error al cargar las categorías:", error);
       console.error("Respuesta del servidor:", xhr.responseText);
-      alert("No se han podido cargar las categorías.");
+      mostrarAviso("No se han podido cargar las categorías.");
     },
   });
 });
@@ -188,7 +188,7 @@ $("#formCrearPregunta").on("submit", function (e) {
     respuestaIncorrecta2 === "" ||
     respuestaIncorrecta3 === ""
   ) {
-    alert("Todos los campos son obligatorios.");
+    mostrarAviso("Todos los campos son obligatorios.");
     return;
   }
 
@@ -213,7 +213,7 @@ $("#formCrearPregunta").on("submit", function (e) {
       console.log("Respuesta del servidor:", respuesta);
 
       if (respuesta.error) {
-        alert(respuesta.error);
+        mostrarAviso(respuesta.error);
         boton.prop("disabled", false);
         boton.text("Crear pregunta");
         return;
@@ -231,26 +231,18 @@ $("#formCrearPregunta").on("submit", function (e) {
         // Volvemos a activar el botón
         boton.prop("disabled", false);
         boton.text("Crear pregunta");
-        // Toast exito 
-        mostrarToast()
+
+        mostrarAviso("La pregunta ha sido creada correctamente", "exito");
       }
     },
 
     error: function (xhr, status, error) {
       console.error("Error al crear la pregunta:", error);
       console.error("Respuesta del servidor:", xhr.responseText);
-      alert("No se ha podido crear la pregunta.");
+      mostrarAviso("No se ha podido crear la pregunta.");
 
       boton.prop("disabled", false);
       boton.text("Crear pregunta");
     },
   });
 });
-function mostrarToast() {
-  const toastMensaje = document.getElementById("ToastCrearPregunta");
-
-  if (toastMensaje) {
-    const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastMensaje);
-    toastBootstrap.show();
-  }
-}

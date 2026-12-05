@@ -63,6 +63,13 @@ switch ($_POST['orden']) {
             break;
         }
 
+        $sala = (new EquipoxUsuario())->obtenerSalaUsuario($_SESSION['idUsuario']);
+
+        if (!empty($sala['asociado'])) {
+            echo json_encode(['error' => 'Ya estás en una sala. Recarga la página.']);
+            break;
+        }
+
 
         // Comprobamos el nombre de la partida
 
@@ -795,6 +802,11 @@ switch ($_POST['orden']) {
         
         */
 
+        if ($partida->contarEquiposConJugadores() !== 2) {
+            echo json_encode(['error' => 'Los dos equipos necesitan al menos un jugador.']);
+            break;
+        }
+
         $resultado = $partida->iniciarPartida();
 
 
@@ -804,36 +816,36 @@ switch ($_POST['orden']) {
 
     case 'comprobarInicio':
 
-    if (!isset($_POST['idPartida'])) {
+        if (!isset($_POST['idPartida'])) {
+
+            echo json_encode([
+                'error' => 'No se ha indicado la partida.'
+            ]);
+
+            break;
+        }
+
+        $partida = new Partida();
+
+        $partida->idPartida =
+            intval($_POST['idPartida']);
+
+        $datosPartida = $partida->buscar();
+
+        if (!$datosPartida || isset($datosPartida['error'])) {
+
+            echo json_encode([
+                'error' => 'La partida no existe.'
+            ]);
+
+            break;
+        }
 
         echo json_encode([
-            'error' => 'No se ha indicado la partida.'
+            'iniciada' => $datosPartida['fechaInicio'] !== null
         ]);
 
         break;
-    }
-
-    $partida = new Partida();
-
-    $partida->idPartida =
-        intval($_POST['idPartida']);
-
-    $datosPartida = $partida->buscar();
-
-    if (!$datosPartida || isset($datosPartida['error'])) {
-
-        echo json_encode([
-            'error' => 'La partida no existe.'
-        ]);
-
-        break;
-    }
-
-    echo json_encode([
-        'iniciada' => $datosPartida['fechaInicio'] !== null
-    ]);
-
-    break;
 
 
 

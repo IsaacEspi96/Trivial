@@ -158,17 +158,7 @@
         </div>
 
     </div>
-    <!-- TOAST PREGUNTA CREADA -->
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="ToastCrearPregunta"  class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class=" toast-header" style="background-color: #46178f;">
-                <h5 class="text-white me-auto bi bi-joystick me-2"> Pregunta Creada</h5>
-            </div>
-            <div class="fs-6 toast-body">
-                La pregunta ha sido creada correctamente
-            </div>
-        </div>
-    </div>
+
     <!-- MODAL CREAR PREGUNTA -->
     <div class="modal fade"
          id="modalCrearPregunta"

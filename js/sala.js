@@ -382,7 +382,7 @@ $(document).on("click", ".btn-iniciar-partida", function () {
 
     success: function (respuesta) {
       if (respuesta.error) {
-        alert(respuesta.error);
+        mostrarAviso(respuesta.error);
 
         boton.prop("disabled", false);
 
@@ -399,7 +399,7 @@ $(document).on("click", ".btn-iniciar-partida", function () {
     },
 
     error: function () {
-      alert("Ocurrió un error al iniciar la partida.");
+      mostrarAviso("Ocurrió un error al iniciar la partida.");
 
       boton.prop("disabled", false);
 
@@ -431,7 +431,7 @@ $(document).on("click", ".btn-unirse-equipo", function () {
 
     success: function (respuesta) {
       if (respuesta.error) {
-        alert(respuesta.error);
+        mostrarAviso(respuesta.error);
 
         boton.prop("disabled", false).text("Unirse");
 
@@ -449,7 +449,7 @@ $(document).on("click", ".btn-unirse-equipo", function () {
     error: function (xhr, status, error) {
       console.error("Error al unirse al equipo:", error);
 
-      alert("No se ha podido unir al equipo.");
+      mostrarAviso("No se ha podido unir al equipo.");
 
       boton.prop("disabled", false).text("Unirse");
     },
@@ -517,7 +517,7 @@ $(document).on("click", "#btnConfirmarAbandonar", function () {
       }
 
       if (respuesta.error) {
-        alert(respuesta.error);
+        mostrarAviso(respuesta.error);
         return;
       }
 
@@ -538,7 +538,7 @@ $(document).on("click", "#btnConfirmarAbandonar", function () {
     error: function (xhr, status, error) {
       console.error("Error al salir de la sala:", error);
 
-      alert("No se pudo salir de la sala.");
+      mostrarAviso("No se pudo salir de la sala.");
 
       btnConfirmar.prop("disabled", false).text("Sí, salir");
 
