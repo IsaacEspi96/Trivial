@@ -69,7 +69,7 @@
         </table>
 
         <div class="contenedor-boton">
-            <a href="<?php echo $_ENV['urlBase'] ?>" id="btnVolverInicio" data-id="<?php echo $idPartida; ?>" class="btn btn-play-kahoot"> <i class="bi bi-arrow-left"></i> Volver al Inicio <i class="bi bi-house-fill"></i> </a>
+            <a href="<?php echo $_ENV['urlBase'] ?>" id="btnVolverInicio" class="btn btn-play-kahoot"> <i class="bi bi-arrow-left"></i> Volver al Inicio <i class="bi bi-house-fill"></i> </a>
         </div>
     </div>
 

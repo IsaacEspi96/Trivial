@@ -1,5 +1,3 @@
-let idUsuarioSesion = null;
-
 $(document).ready(function () {
   // Cargar la cabecera HTML e iniciar comprobación de sesión SOLO al terminar de cargar
   $("#cabecera-container").load(
@@ -40,12 +38,9 @@ function comprobarSesion() {
       contenedor.empty();
 
       if (respuesta && respuesta.activa && respuesta.usuario) {
-        // Guardar idUsuario globalmente
-        idUsuarioSesion = respuesta.usuario.idUsuario;
         const avatarUrl =
           respuesta.usuario.avatar || "img/avatars/defaultProfile.jpeg";
 
-        // Usuario autenticado: Menú desplegable
         const htmlUsuario = `
         <div class="dropdown">
           <button class="btn user-dropdown-btn dropdown-toggle d-flex align-items-center gap-2"

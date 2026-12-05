@@ -1,11 +1,6 @@
-// Lógica de juego.php
-// Carga las preguntas de la partida, las muestra de una en una,
-// guarda cada respuesta en el servidor y al terminar lleva a resultados.php
-
 const URL_CONTROLADOR = "controladores/controladorJuego.php";
-const PAUSA_FEEDBACK = 1800; // ms que se ve si has acertado o fallado
+const PAUSA_FEEDBACK = 1800;
 
-// Colores y formas de los botones (estilo Kahoot, definidos en juego.css)
 const ESTILOS_BOTON = [
   { color: "red", forma: "triangle" },
   { color: "blue", forma: "diamond" },
@@ -15,10 +10,9 @@ const ESTILOS_BOTON = [
 
 let idPartida = 0;
 let preguntas = [];
-let indice = 0; // pregunta que se está mostrando
-let bloqueado = false; // true mientras se envía una respuesta o se ve el feedback
-let tiempoRespuesta = 0;
-let inicioPregunta = 0; // momento en que se mostró la pregunta
+let indice = 0;
+let bloqueado = false;
+let inicioPregunta = 0;
 
 $(document).ready(function () {
   // Obtenemos el idPartida de la URL
@@ -125,17 +119,11 @@ function responder($botonPulsado) {
 
   bloqueado = true;
 
-  tiempoRespuesta = Date.now() - inicioPregunta;
+  const tiempoRespuesta = Date.now() - inicioPregunta;
 
   const pregunta = preguntas[indice];
 
   const idRespuesta = parseInt($botonPulsado.attr("data-id-respuesta"), 10);
-
-  console.log("PREGUNTA ACTUAL:", pregunta);
-  console.log("idPartidaxPregunta:", pregunta.idPartidaxPregunta);
-  console.log("idRespuesta:", idRespuesta);
-  console.log("tiempoRespuesta:", tiempoRespuesta);
-  console.log("idPartida:", idPartida);
 
   $("#respuestas").addClass("bloqueado");
 
@@ -153,7 +141,6 @@ function responder($botonPulsado) {
     },
 
     success: function (datos) {
-      console.log("RESPUESTA DEL SERVIDOR:", datos);
 
       if (datos.error) {
         if (datos.terminada) {
@@ -191,14 +178,7 @@ function responder($botonPulsado) {
       }, PAUSA_FEEDBACK);
     },
 
-    error: function (xhr, status, error) {
-      console.error("ERROR AJAX RESPONDER");
-
-      console.error("HTTP:", xhr.status);
-
-      console.error("ERROR:", error);
-
-      console.error("RESPUESTA:", xhr.responseText);
+    error: function () {
 
       $("#feedback")
         .text("No se pudo guardar la respuesta. Inténtalo de nuevo.")

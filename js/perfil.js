@@ -1,7 +1,3 @@
-// =========================
-// MOSTRAR ESTADISTICAS
-// =========================
-
 $.ajax({
   method: "POST",
   url: "controladores/controladorUsuario.php",
@@ -9,10 +5,9 @@ $.ajax({
     orden: "mostrarEstadisticas",
   },
 }).done(function (respuesta) {
-  console.log(respuesta);
   respuesta = JSON.parse(respuesta);
   if (respuesta.error) {
-    console.log(respuesta.error);
+    mostrarAviso(respuesta.error);
   } else {
     $("#victorias").text(respuesta.victorias);
     $("#derrotas").text(respuesta.derrotas);
@@ -20,9 +15,6 @@ $.ajax({
   }
 });
 
-// =========================
-// CAMBIAR NOMBRE
-// =========================
 function cambiarNombre() {
   let nuevoNombre = $("#nuevoNombre").val().trim();
 
@@ -38,35 +30,21 @@ function cambiarNombre() {
       orden: "cambiarNombre",
     },
   }).done(function (respuesta) {
-    console.log(respuesta);
     respuesta = JSON.parse(respuesta);
     if (respuesta.error) {
-      console.log(respuesta.error);
+      mostrarAviso(respuesta.error);
     } else {
-      // Actualizamos el nombre mostrado en la página
       $("#nombre").text(respuesta.nombreUsuario);
-
-      
       $("#nuevoNombre").val("");
-
-    
       comprobarSesion();
     }
     
   });
 }
 
-// =========================
-// BORRAR NOMBRE
-// =========================
-
 function borrarNombre() {
   document.getElementById("nuevoNombre").value = "";
 }
-
-// =========================
-// CAMBIAR FOTO
-// =========================
 
 function seleccionarFoto() {
   $("#inputFoto").click();
@@ -80,8 +58,6 @@ $("#inputFoto").change(function () {
     return;
   }
   
-
-  // Comprobamos que sea una imagen
   if (!archivo.type.startsWith("image/")) {
     mostrarAviso("El archivo seleccionado no es una imagen.");
     $("#inputFoto").val("");
@@ -99,35 +75,24 @@ $("#inputFoto").change(function () {
     processData: false,
     contentType: false,
   }).done(function (respuesta) {
-    console.log(respuesta);
     respuesta = JSON.parse(respuesta);
     if (respuesta.error) {
       mostrarAviso(respuesta.error);
     } else {
-      // Actualizamos la imagen en la página de perfil sin recargar
       $("#fotoPerfil").attr(
         "src",
         respuesta.avatar + "?t=" + new Date().getTime()
       );
-
-      // Actualizamos también el avatar superior en la cabecera 
-      
       comprobarSesion();
     }
   });
 });
 
-// =========================
-// RECOGER CATEGORIAS
-// =========================
-
 $("#modalCrearPregunta").on("show.bs.modal", function () {
   const selectCategoria = $("#idCategoria");
 
-  // Limpiamos las categorías anteriores
   selectCategoria.empty();
 
-  // Opción inicial
   selectCategoria.append('<option value="">Selecciona una categoría</option>');
 
   $.ajax({
@@ -140,7 +105,6 @@ $("#modalCrearPregunta").on("show.bs.modal", function () {
     },
 
     success: function (respuesta) {
-      console.log("Categorías:", respuesta);
 
       if (respuesta.error) {
         mostrarAviso(respuesta.error);
@@ -165,10 +129,6 @@ $("#modalCrearPregunta").on("show.bs.modal", function () {
   });
 });
 
-// =========================
-// CREAR PREGUNTA
-// =========================
-
 $("#formCrearPregunta").on("submit", function (e) {
   e.preventDefault();
 
@@ -180,7 +140,6 @@ $("#formCrearPregunta").on("submit", function (e) {
   const respuestaIncorrecta2 = $("#respuestaIncorrecta2").val().trim();
   const respuestaIncorrecta3 = $("#respuestaIncorrecta3").val().trim();
 
-  // Comprobamos que no haya campos vacíos
   if (
     pregunta === "" ||
     respuestaCorrecta === "" ||
@@ -210,7 +169,6 @@ $("#formCrearPregunta").on("submit", function (e) {
     },
 
     success: function (respuesta) {
-      console.log("Respuesta del servidor:", respuesta);
 
       if (respuesta.error) {
         mostrarAviso(respuesta.error);
@@ -220,15 +178,10 @@ $("#formCrearPregunta").on("submit", function (e) {
       }
 
       if (respuesta.exito) {
-        console.log("Pregunta creada:", respuesta.idPregunta);
 
-        // Cerramos el modal
         $("#modalCrearPregunta").modal("hide");
-
-        // Limpiamos el formulario
         $("#formCrearPregunta")[0].reset();
 
-        // Volvemos a activar el botón
         boton.prop("disabled", false);
         boton.text("Crear pregunta");
 
