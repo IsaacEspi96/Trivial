@@ -106,11 +106,6 @@ class Juego
             return $conexion;
         }
 
-        $error = self::asegurarPreguntas($conexion, $idPartida);
-        if ($error !== null) {
-            return $error;
-        }
-
         try {
             // 1. Las preguntas, siempre en el mismo orden para todos los jugadores
             $consulta = $conexion->prepare(

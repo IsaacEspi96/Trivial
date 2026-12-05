@@ -44,72 +44,35 @@ class Usuario
     {
         return $this->nombreUsuario;
     }
-    public function setNombreUsuario(string $nombreUsuario): void
-    {
-        $this->nombreUsuario = $nombreUsuario;
-    }
 
     public function getContrasena(): string
     {
         return $this->contrasena;
-    }
-    public function setContrasena(string $contrasena): void
-    {
-        $this->contrasena = $contrasena;
     }
 
     public function getEmail(): string
     {
         return $this->email;
     }
-    public function setEmail(string $email): void
-    {
-        $this->email = $email;
-    }
 
     public function getAvatar(): ?string
     {
         return $this->avatar;
-    }
-    public function setAvatar(?string $avatar): void
-    {
-        $this->avatar = $avatar;
-    }
-
-    public function getCookie(): ?string
-    {
-        return $this->cookie;
-    }
-    public function setCookie(?string $cookie): void
-    {
-        $this->cookie = $cookie;
     }
 
     public function getAciertos(): int
     {
         return $this->aciertos;
     }
-    public function setAciertos(int $aciertos): void
-    {
-        $this->aciertos = $aciertos;
-    }
 
     public function getVictorias(): int
     {
         return $this->victorias;
     }
-    public function setVictorias(int $victorias): void
-    {
-        $this->victorias = $victorias;
-    }
 
     public function getDerrotas(): int
     {
         return $this->derrotas;
-    }
-    public function setDerrotas(int $derrotas): void
-    {
-        $this->derrotas = $derrotas;
     }
 
     public function registrar()

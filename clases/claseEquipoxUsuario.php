@@ -75,28 +75,6 @@ class EquipoxUsuario
         }
     }
 
-    public static function listarUsuariosPorEquipo($idEquipo)
-    {
-        $conexion = conexionBD();
-        if (is_array($conexion)) return $conexion;
-
-        try {
-            $sql = "SELECT u.* FROM equipoxusuario exu 
-                    INNER JOIN usuario u ON exu.idUsuario = u.idUsuario 
-                    WHERE exu.idEquipo = :idEquipo";
-            $consulta = $conexion->prepare($sql);
-            $consulta->bindParam(':idEquipo', $idEquipo);
-            $consulta->execute();
-
-            return $consulta->fetchAll(PDO::FETCH_ASSOC);
-        } catch (PDOException $error) {
-            return [
-                'error' => 'Ocurrió un error al obtener los miembros del equipo.',
-
-            ];
-        }
-    }
-
     public function obtenerSalaUsuario($idUsuario)
     {
         $conexion = conexionBD();
