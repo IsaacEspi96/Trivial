@@ -17,7 +17,6 @@ let idPartida = 0;
 let preguntas = [];
 let indice = 0; // pregunta que se está mostrando
 let bloqueado = false; // true mientras se envía una respuesta o se ve el feedback
-let numeroAciertos = 0; // número de aciertos del jugador
 let tiempoRespuesta = 0;
 let inicioPregunta = 0; // momento en que se mostró la pregunta
 
@@ -84,7 +83,13 @@ function cargarPreguntas() {
 function mostrarPregunta() {
   const pregunta = preguntas[indice];
 
-  inicioPregunta = performance.now();
+  const clave = "inicio_" + pregunta.idPartidaxPregunta;
+
+  if (!sessionStorage.getItem(clave)) {
+    sessionStorage.setItem(clave, Date.now());
+  }
+
+  inicioPregunta = Number(sessionStorage.getItem(clave));
 
   bloqueado = false;
 
@@ -120,7 +125,7 @@ function responder($botonPulsado) {
 
   bloqueado = true;
 
-  tiempoRespuesta = Math.round(performance.now() - inicioPregunta);
+  tiempoRespuesta = Date.now() - inicioPregunta;
 
   const pregunta = preguntas[indice];
 
@@ -153,6 +158,10 @@ function responder($botonPulsado) {
       if (datos.error) {
         if (datos.terminada) {
           irAResultados();
+          return;
+        }
+        if (datos.recargar) {
+          location.reload();
           return;
         }
 
@@ -220,7 +229,6 @@ function mostrarFeedback($botonPulsado, datos) {
 
   if (datos.acierto) {
     $("#feedback").text("¡Correcto!").removeClass("ko").addClass("ok");
-    numeroAciertos++;
   } else {
     $botonPulsado.addClass("incorrecta");
     $("#feedback")
@@ -238,22 +246,7 @@ function terminar() {
   $("#textoPregunta").text("¡Has terminado! Cargando resultados…");
   $("#feedback").text("").removeClass("ok ko");
 
-  setTimeout(function () {
-    $.ajax({
-      url: URL_CONTROLADOR,
-      type: "POST",
-      dataType: "json",
-      data: {
-        orden: "finalizarPartida",
-        idPartida: idPartida,
-        aciertos: numeroAciertos,
-      },
-      complete: function () {
-        // Se va a resultados tanto si el AJAX ha ido bien como si ha fallado
-        irAResultados();
-      },
-    });
-  }, 1200);
+  setTimeout(irAResultados, 1200);
 }
 
 function irAResultados() {

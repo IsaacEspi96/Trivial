@@ -2,23 +2,10 @@
 require_once __DIR__ . '/../includes/conexionBD.php';
 require_once __DIR__ . '/claseRespuestaAlmacenada.php';
 
-/**
- * Lógica de la dinámica de juego (la usa juego.php a través de controladorJuego.php):
- *  - deja preparadas las 10 preguntas de la partida
- *  - se las devuelve al jugador con sus respuestas SIN decir cuál es la correcta
- *  - guarda la respuesta de cada jugador y le dice si ha acertado
- *
- * Todos los métodos devuelven un array con la clave 'error' si algo falla,
- * igual que el resto de clases del proyecto.
- */
 class Juego
 {
     const NUM_PREGUNTAS = 10;
 
-    /**
-     * Comprueba que el usuario pertenece a alguno de los equipos de la partida.
-     * Devuelve true/false (o el array de error si falla la BD).
-     */
     public static function usuarioEnPartida($idPartida, $idUsuario)
     {
         $conexion = conexionBD();
@@ -48,14 +35,7 @@ class Juego
         }
     }
 
-    /**
-     * Si la partida todavía no tiene preguntas, le asigna 10 al azar.
-     * Se hace dentro de una transacción con la fila de la partida bloqueada
-     * para que, si varios jugadores entran a la vez, las preguntas se
-     * asignen una sola vez.
-     * Devuelve null si todo va bien, o un array de error.
-     */
-    private static function asegurarPreguntas($conexion, $idPartida)
+    public static function asegurarPreguntas($conexion, $idPartida)
     {
         try {
             $conexion->beginTransaction();
@@ -119,13 +99,6 @@ class Juego
         }
     }
 
-    /**
-     * Devuelve las preguntas de la partida (máximo 10) con sus respuestas
-     * mezcladas. NO incluye el campo 'correcta' para que no se pueda hacer
-     * trampa mirando la respuesta del servidor.
-     * Cada pregunta indica si este usuario ya la ha respondido, para poder
-     * retomar la partida si recarga la página.
-     */
     public static function cargarPreguntas($idPartida, $idUsuario)
     {
         $conexion = conexionBD();
@@ -223,14 +196,6 @@ class Juego
         }
     }
 
-    /**
-     * Guarda la respuesta que ha elegido el usuario en una pregunta y
-     * devuelve si ha acertado y cuál era la correcta (para el feedback).
-     * Comprueba en el servidor que:
-     *  - la pregunta pertenece a la partida
-     *  - la respuesta pertenece a esa pregunta
-     *  - el usuario no ha respondido ya esa pregunta
-     */
     public static function registrarRespuesta(
         $idPartida,
         $idUsuario,
@@ -303,7 +268,7 @@ class Juego
             ]);
 
             if ((int)$consulta->fetchColumn() > 0) {
-                return ['error' => 'Ya has respondido a esta pregunta.'];
+                return ['error' => 'Ya has respondido a esta pregunta.', 'recargar' => true];
             }
 
             // 4. Guardamos la respuesta con la clase que ya existía

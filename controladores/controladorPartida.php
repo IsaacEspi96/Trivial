@@ -7,6 +7,7 @@ require_once '../clases/claseEquipo.php';
 require_once '../clases/claseEquipoxUsuario.php';
 require_once '../clases/claseEquipoxPartida.php';
 require_once '../clases/clasePregunta.php';
+require_once '../clases/claseJuego.php';
 
 
 switch ($_POST['orden']) {
@@ -228,42 +229,6 @@ switch ($_POST['orden']) {
 
             break;
         }
-
-
-
-
-        /*
-     * ==========================================
-     * 5. ASIGNAMOS 10 PREGUNTAS ALEATORIAS A LA PARTIDA
-     * ==========================================
-     */
-
-        // Obtenemos todos los IDs de las preguntas
-
-        $listaPreguntas = Pregunta::getTodosIds();
-
-        $totalPreguntas = count($listaPreguntas);
-
-        // Guardamos las preguntas que ya hemos asignado
-        $preguntasAsignadas = [];
-
-        // Generamos 10 posiciones aleatorias sin repetir
-        while (count($preguntasAsignadas) < 10) {
-
-            // Generamos una posición aleatoria del array
-            $posicionAleatoria = rand(0, $totalPreguntas - 1);
-
-            // Obtenemos el ID real de la pregunta
-            $idPreguntaAleatoria = $listaPreguntas[$posicionAleatoria];
-
-            // Comprobamos que esa pregunta no haya sido asignada ya
-            if (!in_array($idPreguntaAleatoria, $preguntasAsignadas)) {
-                $preguntasAsignadas[] = $idPreguntaAleatoria;
-
-                // Asignamos el ID real de la pregunta a la partida
-                $partida->asignarPregunta($idPreguntaAleatoria);
-            }
-        } //fin shile
 
 
         /*
@@ -491,10 +456,6 @@ switch ($_POST['orden']) {
         break;
 
 
-
-    // ASIGNAR UNA PREGUNTA A UNA PARTIDA
-
-
     case 'asignarPregunta':
 
         if (
@@ -541,7 +502,7 @@ switch ($_POST['orden']) {
 
 
 
-    // COMPROBAR SI UNA PREGUNTA ESTÁ ASIGNADA
+
 
     case 'preguntaAsignada':
 
@@ -578,7 +539,7 @@ switch ($_POST['orden']) {
 
 
 
-    // CONTAR PREGUNTAS DE UNA PARTIDA
+
 
 
     case 'contarPreguntas':
@@ -608,10 +569,6 @@ switch ($_POST['orden']) {
         ]);
 
         break;
-
-
-
-    // REGISTRAR EQUIPO EN UNA PARTIDA
 
 
     case 'registrarEquipo':
@@ -647,7 +604,7 @@ switch ($_POST['orden']) {
 
 
 
-    // OBTENER EQUIPOS DE UNA PARTIDA
+
 
 
     case 'getEquipos':
@@ -678,7 +635,7 @@ switch ($_POST['orden']) {
 
 
 
-    // OBTENER JUGADORES DE UNA PARTIDA
+
 
 
     case 'getJugadores':
@@ -783,37 +740,22 @@ switch ($_POST['orden']) {
         }
 
 
-
-        //Comprobamos que haya preguntas
-
-
-        $numeroPreguntas =
-            $partida->contarPreguntasAsignadas();
-
-
-        if ($numeroPreguntas <= 0) {
-
-            echo json_encode([
-                'error' =>
-                'No puedes iniciar una partida sin preguntas.'
-            ]);
-
+        if ($partida->contarEquiposConJugadores() !== 2) {
+            echo json_encode(['error' => 'Los dos equipos necesitan al menos un jugador.']);
             break;
         }
 
+        $conexion = conexionBD();
 
-        /*
-        
-         Iniciamos la partida
-        
-        
-         Este método deberá cambiar el estado de la partida
-         de "esperando" a "jugando".
-        
-        */
+        if (is_array($conexion)) {
+            echo json_encode($conexion);
+            break;
+        }
 
-        if ($partida->contarEquiposConJugadores() !== 2) {
-            echo json_encode(['error' => 'Los dos equipos necesitan al menos un jugador.']);
+        $errorPreguntas = Juego::asegurarPreguntas($conexion, $partida->idPartida);
+
+        if ($errorPreguntas !== null) {
+            echo json_encode($errorPreguntas);
             break;
         }
 
@@ -860,7 +802,7 @@ switch ($_POST['orden']) {
 
 
 
-    // OBTENER LA PREGUNTA ACTUAL
+
 
     case 'getPreguntaActual':
 

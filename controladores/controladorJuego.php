@@ -2,6 +2,7 @@
 
 session_start();
 require_once '../clases/claseJuego.php';
+require_once '../clases/clasePartida.php';
 header('Content-Type: application/json; charset=utf-8');
 
 // Comprobamos que haya un usuario conectado
@@ -38,7 +39,7 @@ if ($idPartida <= 0) {
 
 // Comprobamos que el usuario pertenezca a la partida
 
-$perteneceAPartida = Juego::usuarioEnPartida($idPartida,$idUsuario);
+$perteneceAPartida = Juego::usuarioEnPartida($idPartida, $idUsuario);
 
 if (is_array($perteneceAPartida)) {
     echo json_encode($perteneceAPartida);
@@ -55,7 +56,12 @@ if (!$perteneceAPartida) {
     exit;
 }
 
-// Comprobamos la orden
+$datosPartida = (new Partida($idPartida))->buscar();
+
+if (!$datosPartida || isset($datosPartida['error']) || $datosPartida['fechaInicio'] === null) {
+    echo json_encode(['error' => 'La partida todavía no ha empezado o no existe.']);
+    exit;
+}
 
 $orden = $_POST['orden'] ?? '';
 
@@ -68,78 +74,53 @@ switch ($orden) {
         $resultado = Juego::cargarPreguntas($idPartida, $idUsuario);
         echo json_encode($resultado);
 
-    break;
+        break;
 
     // REGISTRAR RESPUESTA
 
     case 'responder':
 
-    if (
-        !isset($_POST['idPartidaxPregunta']) ||
-        !isset($_POST['idRespuesta']) ||
-        !isset($_POST['tiempoRespuesta'])
-    ) {
-        echo json_encode([
-            'error' => 'Faltan datos para registrar la respuestfdfa.'
-        ]);
+        if (
+            !isset($_POST['idPartidaxPregunta']) ||
+            !isset($_POST['idRespuesta']) ||
+            !isset($_POST['tiempoRespuesta'])
+        ) {
+            echo json_encode([
+                'error' => 'Faltan datos para registrar la respuestfdfa.'
+            ]);
 
-        break;
-    }
-
-    $idPartidaxPregunta = intval($_POST['idPartidaxPregunta']);
-    $idRespuesta = intval($_POST['idRespuesta']);
-    $tiempoRespuesta = intval($_POST['tiempoRespuesta']);
-
-    if (
-        $idPartidaxPregunta <= 0 ||
-        $idRespuesta <= 0 ||
-        $tiempoRespuesta < 0
-    ) {
-        echo json_encode([
-            'error' => 'Los datos de la respuesta no son válidos.'
-        ]);
-
-        break;
-    }
-
-    // Registramos la respuesta del usuario junto con su tiempo de respuesta
-
-    $resultado = Juego::registrarRespuesta(
-        $idPartida,
-        $idUsuario,
-        $idPartidaxPregunta,
-        $idRespuesta,
-        $tiempoRespuesta
-    );
-
-    echo json_encode($resultado);
-
-break;
-
-    // Finalizar la partida y registrar los aciertos del usuario
-
-    case 'finalizarPartida':
-
-        $aciertos = intval($_POST['aciertos'] ?? 0);
-
-        // Guardamos los aciertos en la sesión
-
-        if (!isset($_SESSION['aciertosPorPartida'])) {
-
-            $_SESSION['aciertosPorPartida'] = [];
+            break;
         }
 
-        $_SESSION['aciertosPorPartida'][$idPartida] = $aciertos;
+        $idPartidaxPregunta = intval($_POST['idPartidaxPregunta']);
+        $idRespuesta = intval($_POST['idRespuesta']);
+        $tiempoRespuesta = intval($_POST['tiempoRespuesta']);
 
-        echo json_encode([
-            'exito' => 'Aciertos registrados correctamente.',
+        if (
+            $idPartidaxPregunta <= 0 ||
+            $idRespuesta <= 0 ||
+            $tiempoRespuesta < 0
+        ) {
+            echo json_encode([
+                'error' => 'Los datos de la respuesta no son válidos.'
+            ]);
 
-            'idPartida' => $idPartida,
+            break;
+        }
 
-            'aciertos' => $aciertos
-        ]);
+        // Registramos la respuesta del usuario junto con su tiempo de respuesta
 
-    break;
+        $resultado = Juego::registrarRespuesta(
+            $idPartida,
+            $idUsuario,
+            $idPartidaxPregunta,
+            $idRespuesta,
+            $tiempoRespuesta
+        );
+
+        echo json_encode($resultado);
+
+        break;
 
     default:
 
@@ -147,7 +128,5 @@ break;
             'error' => 'La orden indicada no existe.'
         ]);
 
-    break;
+        break;
 }
-
-?>
