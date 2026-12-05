@@ -447,12 +447,7 @@ class Partida
             $consulta->execute();
             return $consulta->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $error) {
-            return [
-                "error" =>
-                "Ocurrió un error al obtener la lista de jugadores.",
-                "error_tecnico" =>
-                $error->getMessage()
-            ];
+            return ["error" => "Ocurrió un error al obtener la lista de jugadores."];
         }
     }
 
