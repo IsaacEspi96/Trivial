@@ -21,7 +21,7 @@ switch ($_POST['orden']) {
             break;
         }
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 50 || mb_strlen($nombreUsuario) > 50 || strlen($contrasena) < 6) {
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 50 || mb_strlen($nombreUsuario) > 50 || strlen($contrasena) < 4) {
             echo json_encode(['error' => 'Revisa el correo, el nombre (máx. 50) y la contraseña (mín. 6).']);
             break;
         }
