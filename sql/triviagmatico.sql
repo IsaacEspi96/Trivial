@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Oct 02, 2026 at 08:40 AM
+-- Generation Time: Dec 05, 2026 at 04:18 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -29,7 +29,7 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `categoria` (
   `idCategoria` int NOT NULL,
-  `nombreCategoria` varchar(50) COLLATE utf8mb4_spanish_ci NOT NULL
+  `nombreCategoria` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -59,7 +59,7 @@ INSERT INTO `categoria` (`idCategoria`, `nombreCategoria`) VALUES
 
 CREATE TABLE `equipo` (
   `idEquipo` int NOT NULL,
-  `nombreEquipo` varchar(50) COLLATE utf8mb4_spanish_ci NOT NULL
+  `nombreEquipo` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -132,7 +132,7 @@ INSERT INTO `equipoxusuario` (`idEquipoxUsuario`, `idUsuario`, `idEquipo`) VALUE
 
 CREATE TABLE `partida` (
   `idPartida` int NOT NULL,
-  `nombrePartida` varchar(100) COLLATE utf8mb4_spanish_ci NOT NULL,
+  `nombrePartida` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
   `idUsuario` int NOT NULL,
   `fechaCreacion` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `fechaInicio` datetime DEFAULT NULL,
@@ -195,7 +195,7 @@ INSERT INTO `partidaxpregunta` (`idPartidaxPregunta`, `idPartida`, `idPregunta`)
 CREATE TABLE `pregunta` (
   `idPregunta` int NOT NULL,
   `idCategoria` int NOT NULL,
-  `nombrePregunta` varchar(255) COLLATE utf8mb4_spanish_ci NOT NULL
+  `nombrePregunta` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -215,7 +215,7 @@ INSERT INTO `pregunta` (`idPregunta`, `idCategoria`, `nombrePregunta`) VALUES
 (2149, 11, '¿Cuál es el animal terrestre más grande?'),
 (2150, 4, '¿Quién fue el primer emperador romano?'),
 (2152, 6, '¿Qué gas es imprescindible para la respiración humana?'),
-(2153, 12, '¿Cómo se llama el protagonista de la saga cinematográfica Indiana Jones?'),
+(2153, 12, '¿Qué actor interpretó a Indiana Jones?'),
 (2154, 13, '¿Qué instrumento musical tiene teclas blancas y negras?'),
 (2155, 5, '¿Cuál es la montaña más alta del mundo?'),
 (2156, 4, '¿Qué civilización construyó las pirámides de Egipto?'),
@@ -281,7 +281,7 @@ INSERT INTO `pregunta` (`idPregunta`, `idCategoria`, `nombrePregunta`) VALUES
 (2216, 5, '¿Cuál es la capital de Argentina?'),
 (2217, 6, '¿Qué elemento químico tiene el símbolo Fe?'),
 (2218, 8, '¿Quién escribió La metamorfosis?'),
-(2219, 7, '¿Qué artista español creó el personaje Don Quijote en ilustraciones famosas?'),
+(2219, 7, '¿Qué artista francés es famoso por sus ilustraciones de Don Quijote?'),
 (2220, 5, '¿Cuál es la capital de Canadá?'),
 (2221, 6, '¿Qué órgano del cuerpo humano permite respirar?'),
 (2222, 4, '¿Qué famoso faraón fue enterrado en una tumba encontrada casi intacta en 1922?'),
@@ -311,7 +311,7 @@ INSERT INTO `pregunta` (`idPregunta`, `idCategoria`, `nombrePregunta`) VALUES
 (2251, 5, '¿Cuál es la capital de Grecia?'),
 (2252, 6, '¿Qué científico descubrió la radiactividad junto con Pierre Curie?'),
 (2253, 8, '¿Quién escribió La Divina Comedia?'),
-(2254, 7, '¿Qué artista español creó el surrealismo con obras como La persistencia de la memoria?'),
+(2254, 7, '¿Qué artista español pintó La persistencia de la memoria?'),
 (2255, 5, '¿Cuál es el río que atraviesa Egipto?'),
 (2258, 14, '¿Qué significa la sigla USB?'),
 (2259, 9, '¿En qué deporte se utiliza una portería y un balón con las manos?'),
@@ -324,7 +324,7 @@ INSERT INTO `pregunta` (`idPregunta`, `idCategoria`, `nombrePregunta`) VALUES
 (2269, 16, '¿Cuál es el ingrediente principal de las tortillas mexicanas tradicionales?'),
 (2272, 6, '¿Qué científico descubrió la penicilina?'),
 (2274, 7, '¿Qué material utiliza principalmente un escultor que trabaja con mármol?'),
-(2275, 5, '¿Cuál es el río más largo del mundo según muchas mediciones?'),
+(2275, 5, '¿Cuál es el río más caudaloso del mundo?'),
 (2276, 6, '¿Qué sentido permite percibir los sonidos?'),
 (2277, 4, '¿Qué civilización construyó las ciudades de Tikal y Palenque?'),
 (2278, 12, '¿Qué director creó la trilogía de El Señor de los Anillos en cine?'),
@@ -362,12 +362,12 @@ INSERT INTO `pregunta` (`idPregunta`, `idCategoria`, `nombrePregunta`) VALUES
 (2339, 11, '¿Qué ave no puede volar y vive en la Antártida?'),
 (2341, 4, '¿Quién fue el primer ser humano en pisar la Luna?'),
 (2342, 5, '¿Cuál es la capital de Rusia?'),
-(2343, 6, '¿Qué científico es considerado el padre de la física moderna?'),
+(2343, 6, '¿Qué científico descubrió en 1610 las cuatro mayores lunas de Júpiter?'),
 (2351, 9, '¿Qué país ganó el Mundial de fútbol de 2010?'),
 (2352, 14, '¿Qué aparato convierte documentos físicos en archivos digitales?'),
 (2353, 10, '¿Cómo se llama la galaxia vecina más cercana a la Vía Láctea?'),
 (2354, 11, '¿Qué insecto produce miel?'),
-(2355, 16, '¿Qué especia es conocida como azafrán?'),
+(2355, 16, '¿De qué parte de la flor se obtiene el azafrán?'),
 (2356, 4, '¿Qué imperio tuvo su capital en Constantinopla?'),
 (2357, 5, '¿Cuál es la capital de Egipto?'),
 (2358, 6, '¿Qué unidad se utiliza para medir la fuerza?'),
@@ -438,7 +438,7 @@ INSERT INTO `pregunta` (`idPregunta`, `idCategoria`, `nombrePregunta`) VALUES
 CREATE TABLE `respuesta` (
   `idRespuesta` int NOT NULL,
   `idPregunta` int NOT NULL,
-  `nombreRespuesta` varchar(255) COLLATE utf8mb4_spanish_ci NOT NULL,
+  `nombreRespuesta` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
   `correcta` tinyint(1) DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
@@ -495,10 +495,10 @@ INSERT INTO `respuesta` (`idRespuesta`, `idPregunta`, `nombreRespuesta`, `correc
 (3404, 2152, 'Helio', 0),
 (3405, 2152, 'Hidrógeno', 0),
 (3406, 2152, 'Nitrógeno', 0),
-(3407, 2153, 'Indiana Jones', 1),
-(3408, 2153, 'James Bond', 0),
-(3409, 2153, 'Rocky Balboa', 0),
-(3410, 2153, 'Neo', 0),
+(3407, 2153, 'Harrison Ford', 1),
+(3408, 2153, 'Tom Cruise', 0),
+(3409, 2153, 'Sylvester Stallone', 0),
+(3410, 2153, 'Mel Gibson', 0),
 (3411, 2154, 'Piano', 1),
 (3412, 2154, 'Violín', 0),
 (3413, 2154, 'Flauta', 0),
@@ -760,9 +760,9 @@ INSERT INTO `respuesta` (`idRespuesta`, `idPregunta`, `nombreRespuesta`, `correc
 (3669, 2218, 'Tolstói', 0),
 (3670, 2218, 'Dostoyevski', 0),
 (3671, 2219, 'Gustavo Doré', 1),
-(3672, 2219, 'Dalí', 0),
-(3673, 2219, 'Picasso', 0),
-(3674, 2219, 'Miró', 0),
+(3672, 2219, 'Claude Monet', 0),
+(3673, 2219, 'Edgar Degas', 0),
+(3674, 2219, 'Henri Matisse', 0),
 (3675, 2220, 'Ottawa', 1),
 (3676, 2220, 'Toronto', 0),
 (3677, 2220, 'Vancouver', 0),
@@ -1103,10 +1103,10 @@ INSERT INTO `respuesta` (`idRespuesta`, `idPregunta`, `nombreRespuesta`, `correc
 (4212, 2354, 'Mariposa', 0),
 (4213, 2354, 'Hormiga', 0),
 (4214, 2354, 'Mosquito', 0),
-(4215, 2355, 'Una especia obtenida de una flor', 1),
-(4216, 2355, 'Un tipo de cereal', 0),
-(4217, 2355, 'Una fruta tropical', 0),
-(4218, 2355, 'Una bebida', 0),
+(4215, 2355, 'De los estigmas', 1),
+(4216, 2355, 'De los pétalos', 0),
+(4217, 2355, 'De las hojas', 0),
+(4218, 2355, 'Del tallo', 0),
 (4219, 2356, 'Imperio bizantino', 1),
 (4220, 2356, 'Imperio inca', 0),
 (4221, 2356, 'Imperio mongol', 0),
@@ -1370,11 +1370,11 @@ CREATE TABLE `respuestaalmacenada` (
 
 CREATE TABLE `usuario` (
   `idUsuario` int NOT NULL,
-  `nombreUsuario` varchar(50) COLLATE utf8mb4_spanish_ci NOT NULL,
-  `contrasena` varchar(100) COLLATE utf8mb4_spanish_ci NOT NULL,
-  `email` varchar(50) COLLATE utf8mb4_spanish_ci NOT NULL,
-  `avatar` varchar(200) COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `cookie` varchar(200) COLLATE utf8mb4_spanish_ci DEFAULT NULL,
+  `nombreUsuario` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
+  `contrasena` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
+  `email` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
+  `avatar` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
+  `cookie` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
   `aciertos` int NOT NULL,
   `victorias` int NOT NULL,
   `derrotas` int NOT NULL
@@ -1394,8 +1394,7 @@ INSERT INTO `usuario` (`idUsuario`, `nombreUsuario`, `contrasena`, `email`, `ava
 (7, 'Javier', '1234', 'javier@test.com', NULL, NULL, 185, 27, 8),
 (8, 'Marta', 'qwer', 'marta@test.com', NULL, NULL, 67, 9, 13),
 (9, 'Alejandro', 'qwer', 'alejandro@test.com', NULL, NULL, 240, 41, 4),
-(10, 'Elena', 'hola', 'elena@test.com', NULL, NULL, 112, 16, 10),
-(11, 'papa', '$2y$10$tj.YXSaXhMbh63zYuwbnSuc8bVNzIHI3zZHs1cCmS.iNN25fRbZ5u', 'pepe', 'img/avatars/defaultProfile.jpeg', NULL, 13, 6, 0);
+(10, 'Elena', 'hola', 'elena@test.com', NULL, NULL, 112, 16, 10);
 
 --
 -- Indexes for dumped tables
@@ -1426,6 +1425,7 @@ ALTER TABLE `equipoxpartida`
 --
 ALTER TABLE `equipoxusuario`
   ADD PRIMARY KEY (`idEquipoxUsuario`),
+  ADD UNIQUE KEY `uq_usuario_equipo` (`idUsuario`,`idEquipo`),
   ADD KEY `idUsuario` (`idUsuario`),
   ADD KEY `idEquipo` (`idEquipo`);
 
@@ -1441,6 +1441,7 @@ ALTER TABLE `partida`
 --
 ALTER TABLE `partidaxpregunta`
   ADD PRIMARY KEY (`idPartidaxPregunta`),
+  ADD UNIQUE KEY `uq_partida_pregunta` (`idPartida`,`idPregunta`),
   ADD KEY `idPartida` (`idPartida`),
   ADD KEY `idPregunta` (`idPregunta`);
 
@@ -1464,6 +1465,7 @@ ALTER TABLE `respuesta`
 --
 ALTER TABLE `respuestaalmacenada`
   ADD PRIMARY KEY (`idRespuestaAlmacenada`),
+  ADD UNIQUE KEY `uq_respuesta` (`idPartidaxPregunta`,`idUsuario`),
   ADD KEY `idPartidaxPregunta` (`idPartidaxPregunta`),
   ADD KEY `idUsuario` (`idUsuario`),
   ADD KEY `idRespuesta` (`idRespuesta`);
@@ -1537,7 +1539,7 @@ ALTER TABLE `respuestaalmacenada`
 -- AUTO_INCREMENT for table `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `idUsuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `idUsuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- Constraints for dumped tables
