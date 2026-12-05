@@ -48,6 +48,7 @@
     <!-- JAVASCRIPT -->
 
     <script src="js/jquery-4.0.0.min.js"></script>
+    <script src="js/utilidades.js"></script>
     <script src="js/juego.js"></script>
 
 </body>

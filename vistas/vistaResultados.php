@@ -73,6 +73,7 @@
         </div>
     </div>
 
+    <script src="js/utilidades.js"></script>
     <script src="js/resultados.js"></script>
 </body>
 
