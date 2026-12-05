@@ -1,149 +1,18 @@
 <?php
-
 require_once __DIR__ . '/../includes/conexionBD.php';
 
-class Categoria{
-
-    public $idCategoria;
-    public $nombreCategoria;
-
-    function __construct($idCategoria=null, $nombreCategoria=null){
-        $this->idCategoria = $idCategoria;
-        $this->nombreCategoria = $nombreCategoria;
-    }
-
-
-    function crear(){
+class Categoria
+{
+    public function listar()
+    {
         $conexion = conexionBD();
-
-        if(is_array($conexion)){
+        if (is_array($conexion)) {
             return $conexion;
-        }else{
-            try{
-                $consulta = $conexion->prepare("INSERT INTO categoria (nombreCategoria) VALUES (:nombreCategoria)");
-
-                $consulta->bindParam(':nombreCategoria', $this->nombreCategoria);
-
-                $consulta->execute();
-
-                $respuesta = [
-                    'exito' => 'Categoría creada correctamente',
-                    'exito_tecnico' => $this->nombreCategoria
-                ];
-
-                return $respuesta;
-
-            }catch(PDOException $error){
-                $respuesta = [
-                    'error' => 'Ocurrió un error al guardar la categoría.',
-
-                ];
-
-                $conexion = null;
-                return $respuesta;
-            }
+        }
+        try {
+            return $conexion->query('SELECT * FROM categoria')->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $error) {
+            return ['error' => 'Ocurrió un error al obtener el listado de categorías.'];
         }
     }
-
-
-    function listar(){
-        $conexion = conexionBD();
-
-        if(is_array($conexion)){
-            return $conexion;
-        }else{
-            try{
-                $sql = 'SELECT * FROM categoria';
-
-                $consulta = $conexion->prepare($sql);
-                $consulta->execute();
-
-                $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
-
-                return $resultado;
-
-            }catch(PDOException $error){
-                $respuesta = [
-                    'error' => 'Ocurrió un error al obtener el listado de categorías.',
-
-                ];
-
-                $conexion = null;
-                return $respuesta;
-            }
-        }
-    }
-
-
-    function buscar(){
-        $conexion = conexionBD();
-
-        if(is_array($conexion)){
-            return $conexion;
-        }else{
-            try{
-                $consulta = $conexion->prepare("SELECT * FROM categoria WHERE idCategoria = :idCategoria");
-
-                $consulta->bindParam(':idCategoria', $this->idCategoria);
-
-                $consulta->execute();
-
-                $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
-
-                return $resultado;
-
-            }catch(PDOException $error){
-                $respuesta = [
-                    'error' => 'Ocurrió un error al buscar la categoría.',
-
-                ];
-
-                $conexion = null;
-                return $respuesta;
-            }
-        }
-    }
-
-
-    function borrar(){
-        $conexion = conexionBD();
-
-        if(is_array($conexion)){
-            return $conexion;
-        }else{
-            try{
-                $consulta = $conexion->prepare("DELETE FROM categoria WHERE idCategoria = :idCategoria");
-
-                $consulta->bindParam(':idCategoria', $this->idCategoria);
-
-                $consulta->execute();
-
-                if($consulta->rowCount() > 0){
-                    $respuesta = [
-                        'exito' => 'Se eliminó correctamente la categoría',
-                        'exito_tecnico' => $this->idCategoria
-                    ];
-                }else{
-                    $respuesta = [
-                        'error' => 'No existe ninguna categoría con ese ID.',
-
-                    ];
-                }
-
-                return $respuesta;
-
-            }catch(PDOException $error){
-                $respuesta = [
-                    'error' => 'Ocurrió un error al eliminar la categoría.',
-
-                ];
-
-                $conexion = null;
-                return $respuesta;
-            }
-        }
-    }
-
 }
-
-?>
