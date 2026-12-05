@@ -19,7 +19,7 @@ let indice = 0; // pregunta que se está mostrando
 let bloqueado = false; // true mientras se envía una respuesta o se ve el feedback
 let numeroAciertos = 0; // número de aciertos del jugador
 let tiempoRespuesta = 0;
-let intervaloTiempo;
+let inicioPregunta = 0; // momento en que se mostró la pregunta
 
 $(document).ready(function () {
   // Obtenemos el idPartida de la URL
@@ -84,10 +84,7 @@ function cargarPreguntas() {
 function mostrarPregunta() {
   const pregunta = preguntas[indice];
 
-  tiempoRespuesta = 0;
-  intervaloTiempo = setInterval(function () {
-    tiempoRespuesta++;
-  }, 100);
+  inicioPregunta = performance.now();
 
   bloqueado = false;
 
@@ -117,19 +114,14 @@ function mostrarPregunta() {
 
 // 3. El usuario pulsa una respuesta: se guarda y se enseña si ha acertado
 function responder($botonPulsado) {
-  clearInterval(intervaloTiempo);
-
-  console.log(
-    "Tiempo de respuesta: " +
-      tiempoRespuesta / 10 +
-      " segundos"
-  );
 
   if (bloqueado) {
     return;
   }
 
   bloqueado = true;
+
+  tiempoRespuesta = Math.round(performance.now() - inicioPregunta);
 
   const pregunta = preguntas[indice];
 

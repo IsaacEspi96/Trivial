@@ -1,37 +1,79 @@
 <?php
-// modelos/PartidaModelo.php
 
-class PartidaModelo {
+class PartidaModelo
+{
     private $conexion;
 
-    public function __construct($conexion) {
+    public function __construct($conexion)
+    {
         $this->conexion = $conexion;
     }
 
-    // Obtiene los jugadores mapeados en la partida actual
-    public function obtenerJugadoresPartida($idPartida) {
+    public function calcularPuntuacion($idPartida)
+    {
         $stmt = $this->conexion->prepare("
-            SELECT u.idUsuario, u.nombreUsuario, e.idEquipo, e.nombreEquipo
+            WITH aciertos AS (
+                SELECT ra.idUsuario,
+                       ROW_NUMBER() OVER (
+                           PARTITION BY ra.idPartidaxPregunta
+                           ORDER BY ra.tiempoRespuesta, ra.idRespuestaAlmacenada
+                       ) AS puesto
+                FROM respuestaalmacenada ra
+                INNER JOIN partidaxpregunta pxp ON pxp.idPartidaxPregunta = ra.idPartidaxPregunta
+                INNER JOIN respuesta r ON r.idRespuesta = ra.idRespuesta
+                WHERE pxp.idPartida = :id1 AND r.correcta = 1
+            )
+            SELECT u.idUsuario, u.nombreUsuario, e.idEquipo, e.nombreEquipo,
+                   COUNT(a.idUsuario) AS aciertos,
+                   COUNT(a.idUsuario) + COALESCE(SUM(a.puesto = 1), 0) AS puntos
             FROM equipoxpartida exp
-            INNER JOIN equipoxusuario exu ON exp.idEquipo = exu.idEquipo
-            INNER JOIN usuario u ON exu.idUsuario = u.idUsuario
-            INNER JOIN equipo e ON exu.idEquipo = e.idEquipo
-            WHERE exp.idPartida = :idPartida
+            INNER JOIN equipo e ON e.idEquipo = exp.idEquipo
+            INNER JOIN equipoxusuario exu ON exu.idEquipo = e.idEquipo
+            INNER JOIN usuario u ON u.idUsuario = exu.idUsuario
+            LEFT JOIN aciertos a ON a.idUsuario = u.idUsuario
+            WHERE exp.idPartida = :id2
+            GROUP BY u.idUsuario, u.nombreUsuario, e.idEquipo, e.nombreEquipo
         ");
-        $stmt->execute([':idPartida' => $idPartida]);
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $stmt->execute([':id1' => $idPartida, ':id2' => $idPartida]);
+
+        $jugadores = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+            $jugadores[] = [
+                'idUsuario' => (int)$fila['idUsuario'],
+                'nombre'    => $fila['nombreUsuario'],
+                'idEquipo'  => (int)$fila['idEquipo'],
+                'equipo'    => $fila['nombreEquipo'],
+                'aciertos'  => (int)$fila['aciertos'],
+                'puntos'    => (int)$fila['puntos']
+            ];
+        }
+        return $jugadores;
     }
 
-    // Obtiene las respuestas guardadas por un usuario específico
-    public function obtenerRespuestasUsuario($idPartida, $idUsuario) {
-        $stmtRespuestas = $this->conexion->prepare("
-            SELECT ra.idPartidaxPregunta, r.correcta
-            FROM respuestaalmacenada ra
-            INNER JOIN respuesta r ON ra.idRespuesta = r.idRespuesta
-            INNER JOIN partidaxpregunta pxp ON ra.idPartidaxPregunta = pxp.idPartidaxPregunta
-            WHERE pxp.idPartida = :idPartida AND ra.idUsuario = :idUsuario
-        ");
-        $stmtRespuestas->execute([':idPartida' => $idPartida, ':idUsuario' => $idUsuario]);
-        return $stmtRespuestas->fetchAll(PDO::FETCH_ASSOC);
+    public function calcularEquipos($jugadores)
+    {
+        $equipos = [];
+        foreach ($jugadores as $j) {
+            $id = $j['idEquipo'];
+            if (!isset($equipos[$id])) {
+                $equipos[$id] = ['nombre' => $j['equipo'], 'puntos' => 0];
+            }
+            $equipos[$id]['puntos'] += $j['puntos'];
+        }
+        return $equipos;
+    }
+
+    public function contarPreguntas($idPartida)
+    {
+        $stmt = $this->conexion->prepare("SELECT COUNT(*) FROM partidaxpregunta WHERE idPartida = :id");
+        $stmt->execute([':id' => $idPartida]);
+        return (int)$stmt->fetchColumn();
+    }
+
+    public function estaTerminada($idPartida)
+    {
+        $stmt = $this->conexion->prepare("SELECT fechaFin FROM partida WHERE idPartida = :id");
+        $stmt->execute([':id' => $idPartida]);
+        return !empty($stmt->fetchColumn());
     }
 }
