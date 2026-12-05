@@ -1,11 +1,11 @@
 <?php
-session_start();
-require_once '../clases/claseCategoria.php';
-require __DIR__ . '/../includes/sesionApi.php';
+require __DIR__ . '/../includes/api.php';
+require_once __DIR__ . '/../clases/claseCategoria.php';
+
+usuarioConectado();
 
 if (($_POST['orden'] ?? '') !== 'listarCategorias') {
-    echo json_encode(['error' => 'Orden no permitida.']);
-    exit;
+    responder(['error' => 'Orden no permitida.']);
 }
 
-echo json_encode((new Categoria())->listar());
+responder(Categoria::listar());

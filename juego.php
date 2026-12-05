@@ -1,3 +1,5 @@
+<?php require __DIR__ . '/includes/accesoPartida.php'; ?>
+
 <!DOCTYPE html>
 <html lang="es">
 

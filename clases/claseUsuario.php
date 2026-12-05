@@ -3,435 +3,81 @@ require_once __DIR__ . '/../includes/conexionBD.php';
 
 class Usuario
 {
-    private ?int $idUsuario;
-    private string $nombreUsuario;
-    private string $contrasena;
-    private string $email;
-    private ?string $avatar;
-    private ?string $cookie;
-    private int $aciertos;
-    private int $victorias;
-    private int $derrotas;
-
-    public function __construct(
-        string $nombreUsuario = "",
-        string $contrasena = "",
-        string $email = "",
-        ?string $avatar = null,
-        ?string $cookie = null,
-        int $aciertos = 0,
-        int $victorias = 0,
-        int $derrotas = 0,
-        ?int $idUsuario = null
-    ) {
-        $this->idUsuario = $idUsuario;
-        $this->nombreUsuario = $nombreUsuario;
-        $this->contrasena = $contrasena;
-        $this->email = $email;
-        $this->avatar = $avatar;
-        $this->cookie = $cookie;
-        $this->aciertos = $aciertos;
-        $this->victorias = $victorias;
-        $this->derrotas = $derrotas;
-    }
-
-    public function getIdUsuario(): ?int
+    private static function consultar($sql, $parametros = [])
     {
-        return $this->idUsuario;
-    }
-
-    public function getNombreUsuario(): string
-    {
-        return $this->nombreUsuario;
-    }
-
-    public function getContrasena(): string
-    {
-        return $this->contrasena;
-    }
-
-    public function getEmail(): string
-    {
-        return $this->email;
-    }
-
-    public function getAvatar(): ?string
-    {
-        return $this->avatar;
-    }
-
-    public function getAciertos(): int
-    {
-        return $this->aciertos;
-    }
-
-    public function getVictorias(): int
-    {
-        return $this->victorias;
-    }
-
-    public function getDerrotas(): int
-    {
-        return $this->derrotas;
-    }
-
-    public function registrar()
-    {
-        $conexion = conexionBD();
-
-        if (is_array($conexion)) {
-            return $conexion;
-        }
-
-        try {
-            $sql = "INSERT INTO usuario (nombreUsuario, contrasena, email, avatar, cookie, aciertos, victorias, derrotas) 
-                    VALUES (:nombre, :pass, :email, :avatar, :cookie, :aciertos, :victorias, :derrotas)";
-            $stmt = $conexion->prepare($sql);
-
-            $passHash = password_hash($this->contrasena, PASSWORD_BCRYPT);
-
-            $stmt->execute([
-                ':nombre' => $this->nombreUsuario,
-                ':pass' => $passHash,
-                ':email' => $this->email,
-                ':avatar' => $this->avatar,
-                ':cookie' => $this->cookie,
-                ':aciertos' => $this->aciertos,
-                ':victorias' => $this->victorias,
-                ':derrotas' => $this->derrotas
-            ]);
-
-            $this->idUsuario = (int)$conexion->lastInsertId();
-
-            return [
-                'exito' => 'Usuario registrado correctamente',
-                'exito_tecnico' => $this->idUsuario
-            ];
-        } catch (PDOException $error) {
-            return [
-                'error' => 'Ocurrió un error al registrar el usuario.',
-
-            ];
-        }
+        $consulta = conexionBD()->prepare($sql);
+        $consulta->execute($parametros);
+        return $consulta;
     }
 
     public static function buscarPorId($id)
     {
-        $conexion = conexionBD();
-
-        if (is_array($conexion)) {
-            return $conexion;
-        }
-
-        try {
-            $sql = "SELECT * FROM usuario WHERE idUsuario = :id";
-            $stmt = $conexion->prepare($sql);
-            $stmt->execute([':id' => $id]);
-
-            $datos = $stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($datos) {
-                return new Usuario(
-                    $datos['nombreUsuario'],
-                    $datos['contrasena'],
-                    $datos['email'],
-                    $datos['avatar'],
-                    $datos['cookie'],
-                    (int)$datos['aciertos'],
-                    (int)$datos['victorias'],
-                    (int)$datos['derrotas'],
-                    (int)$datos['idUsuario']
-                );
-            }
-
-            return [
-                'error' => 'No se encontró ningún usuario con ese ID.'
-            ];
-        } catch (PDOException $error) {
-            return [
-                'error' => 'Ocurrió un error al buscar el usuario.',
-
-            ];
-        }
+        return self::consultar('SELECT * FROM usuario WHERE idUsuario = ?', [$id])->fetch();
     }
 
     public static function buscarPorEmail($email)
     {
-        $conexion = conexionBD();
-
-        if (is_array($conexion)) {
-            return $conexion;
-        }
-
-        try {
-            $sql = "SELECT * FROM usuario WHERE email = :email";
-            $stmt = $conexion->prepare($sql);
-            $stmt->execute([':email' => $email]);
-
-            $datos = $stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($datos) {
-                return new Usuario(
-                    $datos['nombreUsuario'],
-                    $datos['contrasena'],
-                    $datos['email'],
-                    $datos['avatar'],
-                    $datos['cookie'],
-                    (int)$datos['aciertos'],
-                    (int)$datos['victorias'],
-                    (int)$datos['derrotas'],
-                    (int)$datos['idUsuario']
-                );
-            }
-
-            return null; // No existe usuario con ese email
-
-        } catch (PDOException $error) {
-            return [
-                'error' => 'Ocurrió un error al buscar el usuario por email.',
-
-            ];
-        }
-    }
-
-    public static function login($email, $contrasena)
-    {
-        $usuario = self::buscarPorEmail($email);
-
-        // El usuario no existe
-        if (!($usuario instanceof Usuario)) {
-
-            // Limpiamos posibles datos de sesión anteriores
-            unset($_SESSION['idUsuario']);
-            unset($_SESSION['email']);
-            unset($_SESSION['nombreUsuario']);
-            unset($_SESSION['avatar']);
-
-            return null;
-        }
-
-        // Comprobamos la contraseña
-        if (password_verify($contrasena, $usuario->getContrasena())) {
-
-            // Usuario validado correctamente
-            $_SESSION['idUsuario'] = $usuario->getIdUsuario();
-            $_SESSION['email'] = $usuario->getEmail();
-            $_SESSION['nombreUsuario'] = $usuario->getNombreUsuario();
-            $_SESSION['avatar'] = $usuario->getAvatar();
-
-            // Devolvemos el usuario como hasta ahora
-            return $usuario;
-        }
-
-        // Contraseña incorrecta
-        unset($_SESSION['idUsuario']);
-        unset($_SESSION['email']);
-        unset($_SESSION['nombreUsuario']);
-        unset($_SESSION['avatar']);
-
-        return null;
-    }
-
-    // Cookies
-
-    public static function guardarCookieToken($idUsuario, $token)
-    {
-        $conexion = conexionBD();
-        if (is_array($conexion)) return false;
-
-        try {
-            $sql = "UPDATE usuario SET cookie = :token WHERE idUsuario = :id";
-            $stmt = $conexion->prepare($sql);
-            return $stmt->execute([
-                ':token' => $token,
-                ':id' => $idUsuario
-            ]);
-        } catch (PDOException $e) {
-            return false;
-        }
+        return self::consultar('SELECT * FROM usuario WHERE email = ?', [$email])->fetch();
     }
 
     public static function buscarPorCookie($token)
     {
-        if (empty($token)) return null;
-
-        $conexion = conexionBD();
-        if (is_array($conexion)) return null;
-
-        try {
-            $sql = "SELECT * FROM usuario WHERE cookie = :token AND cookie IS NOT NULL";
-            $stmt = $conexion->prepare($sql);
-            $stmt->execute([':token' => $token]);
-
-            $datos = $stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($datos) {
-                return new Usuario(
-                    $datos['nombreUsuario'],
-                    $datos['contrasena'],
-                    $datos['email'],
-                    $datos['avatar'],
-                    $datos['cookie'],
-                    (int)$datos['aciertos'],
-                    (int)$datos['victorias'],
-                    (int)$datos['derrotas'],
-                    (int)$datos['idUsuario']
-                );
-            }
-            return null;
-        } catch (PDOException $e) {
-            return null;
-        }
+        return self::consultar('SELECT * FROM usuario WHERE cookie = ?', [$token])->fetch();
     }
 
-    
-
-    public function cambiarNombre($nuevoNombre)
+    public static function registrar($nombre, $email, $contrasena)
     {
-        $conexion = conexionBD();
-
-        if (is_array($conexion)) {
-            return $conexion;
-        }
-
-        try {
-
-            $sql = "UPDATE usuario 
-                SET nombreUsuario = :nombre 
-                WHERE idUsuario = :id";
-
-            $stmt = $conexion->prepare($sql);
-
-            $stmt->execute([
-                ':nombre' => $nuevoNombre,
-                ':id' => $this->idUsuario
-            ]);
-
-            // Actualizamos también el objeto actual
-            $this->nombreUsuario = $nuevoNombre;
-
-            return [
-                'exito' => 'Nombre actualizado correctamente.'
-            ];
-        } catch (PDOException $error) {
-
-            return [
-                'error' => 'Ocurrió un error al actualizar el nombre.',
-
-            ];
-        }
+        self::consultar(
+            "INSERT INTO usuario (nombreUsuario, contrasena, email, avatar, aciertos, victorias, derrotas)
+             VALUES (?, ?, ?, 'img/avatars/defaultProfile.jpeg', 0, 0, 0)",
+            [$nombre, password_hash($contrasena, PASSWORD_BCRYPT), $email]
+        );
     }
 
-    public function cambiarAvatar($archivo)
+    public static function validar($email, $contrasena)
     {
-        $carpeta = __DIR__ . '/../img/avatars/';
+        $usuario = self::buscarPorEmail($email);
+        return $usuario && password_verify($contrasena, $usuario['contrasena']) ? $usuario : null;
+    }
 
-        // Creamos la carpeta si no existe
-        if (!is_dir($carpeta)) {
-            mkdir($carpeta, 0755, true);
-        }
+    public static function guardarToken($id, $token)
+    {
+        self::consultar('UPDATE usuario SET cookie = ? WHERE idUsuario = ?', [$token, $id]);
+    }
 
-        // Obtenemos la extensión según el tipo MIME
+    public static function cambiarNombre($id, $nombre)
+    {
+        self::consultar('UPDATE usuario SET nombreUsuario = ? WHERE idUsuario = ?', [$nombre, $id]);
+    }
+
+    public static function cambiarAvatar($id, $archivo)
+    {
+        $extensiones = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
         $tipo = mime_content_type($archivo['tmp_name']);
 
-        $extensiones = [
-            'image/jpeg' => 'jpg',
-            'image/png' => 'png',
-            'image/gif' => 'gif',
-            'image/webp' => 'webp'
-        ];
-
         if (!isset($extensiones[$tipo])) {
-
-            return [
-                'error' => 'Formato de imagen no permitido.'
-            ];
+            return ['error' => 'El formato de imagen no es válido.'];
         }
 
-        $extension = $extensiones[$tipo];
+        $ruta = "img/avatars/avatar_$id." . $extensiones[$tipo];
 
-        // Nombre único para evitar conflictos
-        $nombreArchivo = 'avatar_' . $this->idUsuario . '.' . $extension;
-
-        $rutaCompleta = $carpeta . $nombreArchivo;
-
-        // Guardamos la imagen
-        if (!move_uploaded_file($archivo['tmp_name'], $rutaCompleta)) {
-
-            return [
-                'error' => 'No se pudo guardar la imagen.'
-            ];
+        if (!move_uploaded_file($archivo['tmp_name'], __DIR__ . '/../' . $ruta)) {
+            return ['error' => 'No se pudo guardar la imagen.'];
         }
 
-        // Ruta que utilizará el HTML
-        $rutaAvatar = 'img/avatars/' . $nombreArchivo;
+        self::consultar('UPDATE usuario SET avatar = ? WHERE idUsuario = ?', [$ruta, $id]);
 
-        $conexion = conexionBD();
-
-        if (is_array($conexion)) {
-            return $conexion;
-        }
-
-        try {
-
-            $sql = "UPDATE usuario 
-                SET avatar = :avatar 
-                WHERE idUsuario = :id";
-
-            $stmt = $conexion->prepare($sql);
-
-            $stmt->execute([
-                ':avatar' => $rutaAvatar,
-                ':id' => $this->idUsuario
-            ]);
-
-            // Actualizamos también el objeto actual
-            $this->avatar = $rutaAvatar;
-
-            return [
-                'exito' => 'Avatar actualizado correctamente.',
-                'avatar' => $rutaAvatar
-            ];
-        } catch (PDOException $error) {
-
-            return [
-                'error' => 'Ocurrió un error al actualizar el avatar.',
-
-            ];
-        }
+        return ['exito' => 'Avatar actualizado correctamente.', 'avatar' => $ruta];
     }
 
-    public static function obtenerRanking($limite = 10)
+    public static function ranking($limite)
     {
-        try {
-            $conexion = conexionBD();
-
-            if (is_array($conexion)) {
-                return [];
-            }
-
-
-            $sql = "SELECT 
-                    idUsuario, 
-                    nombreUsuario, 
-                    avatar, 
-                    aciertos, 
-                    victorias, 
-                    derrotas,
-                    CASE 
-                        WHEN (victorias + derrotas) > 0 
-                        THEN ROUND((victorias / (victorias + derrotas)) * 100, 0)
-                        ELSE 0 
-                    END AS porcentajeVictoria
-                FROM usuario 
-                ORDER BY victorias DESC, aciertos DESC 
-                LIMIT " . (int)$limite;
-
-            $stmt = $conexion->prepare($sql);
-            $stmt->execute();
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        } catch (PDOException $e) {
-            return [];
-        }
+        return self::consultar(
+            'SELECT nombreUsuario, avatar, aciertos, victorias, derrotas,
+                    IF(victorias + derrotas > 0, ROUND(victorias / (victorias + derrotas) * 100), 0) AS porcentajeVictoria
+             FROM usuario
+             ORDER BY victorias DESC, aciertos DESC
+             LIMIT ' . (int)$limite
+        )->fetchAll();
     }
 }

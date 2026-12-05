@@ -1,29 +1,20 @@
 <?php
-session_start();
-require_once '../clases/claseEquipoxUsuario.php';
-require __DIR__ . '/../includes/sesionApi.php';
+require __DIR__ . '/../includes/api.php';
+require_once __DIR__ . '/../clases/claseSala.php';
 
-$idUsuario = (int)$_SESSION['idUsuario'];
+$idUsuario = usuarioConectado();
 
 switch ($_POST['orden'] ?? '') {
-
     case 'obtenerSalaUsuario':
-        echo json_encode((new EquipoxUsuario())->obtenerSalaUsuario($idUsuario));
-        break;
+        $sala = Sala::activa($idUsuario);
+        responder($sala ? ['asociado' => true, 'idPartida' => (int)$sala['idPartida']] : ['asociado' => false]);
 
     case 'registrarUsuarioEnEquipo':
-        $idEquipo = (int)($_POST['idEquipo'] ?? 0);
-        if ($idEquipo <= 0) {
-            echo json_encode(['error' => 'El equipo no es válido.']);
-            break;
-        }
-        echo json_encode((new EquipoxUsuario(null, $idUsuario, $idEquipo))->registrarUsuarioEnEquipo());
-        break;
+        responder(Sala::unirse($idUsuario, (int)($_POST['idEquipo'] ?? 0)));
 
     case 'salirDeSala':
-        echo json_encode(EquipoxUsuario::salirDeSala($idUsuario));
-        break;
+        responder(Sala::salir($idUsuario));
 
     default:
-        echo json_encode(['error' => 'Orden no permitida.']);
+        responder(['error' => 'Orden no permitida.']);
 }
