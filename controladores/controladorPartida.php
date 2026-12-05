@@ -43,6 +43,16 @@ switch ($_POST['orden']) {
 
         $resultado = $partida->buscar();
 
+        if (!$resultado) {
+            echo json_encode(['error' => 'La partida no existe.', 'eliminada' => true]);
+            break;
+        }
+
+        if (!isset($resultado['error'])) {
+            $resultado['esHost'] = isset($_SESSION['idUsuario'])
+                && (int)$resultado['idUsuario'] === (int)$_SESSION['idUsuario'];
+        }
+
         echo json_encode($resultado);
 
         break;
