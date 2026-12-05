@@ -18,6 +18,13 @@ if ($idPartida <= 0) {
     exit;
 }
 
+require_once __DIR__ . '/../clases/claseJuego.php';
+
+if (Juego::usuarioEnPartida($idPartida, $_SESSION['idUsuario']) !== true) {
+    echo json_encode(['error' => 'No formas parte de esta partida.']);
+    exit;
+}
+
 $conexion = conexionBD();
 if (is_array($conexion)) {
     echo json_encode($conexion);
@@ -112,7 +119,7 @@ switch ($orden) {
             if ($conexion->inTransaction()) {
                 $conexion->rollBack();
             }
-            echo json_encode(['error' => $e->getMessage()]);
+            echo json_encode(['error' => 'Error al procesar los resultados.']);
         }
         break;
 }

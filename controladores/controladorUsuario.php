@@ -21,6 +21,11 @@ switch ($_POST['orden']) {
             break;
         }
 
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 50 || mb_strlen($nombreUsuario) > 50 || strlen($contrasena) < 6) {
+            echo json_encode(['error' => 'Revisa el correo, el nombre (máx. 50) y la contraseña (mín. 6).']);
+            break;
+        }
+
         $usuarioExistente = Usuario::buscarPorEmail($email);
 
         if ($usuarioExistente instanceof Usuario) {
@@ -56,6 +61,8 @@ switch ($_POST['orden']) {
 
         if ($resultado instanceof Usuario) {
 
+            session_regenerate_id(true);
+
             // Guardamos la sesión
             $_SESSION['idUsuario'] = $resultado->getIdUsuario();
             $_SESSION['nombreUsuario'] = $resultado->getNombreUsuario();
@@ -66,7 +73,7 @@ switch ($_POST['orden']) {
             if ($recuerdame) {
                 $token = bin2hex(random_bytes(32)); // Token único de 64 caracteres
                 $duracion = time() + (10 * 24 * 60 * 60); // 10 días
-                setcookie('recuerdame_token', $token, $duracion, "/");
+                setcookie('recuerdame_token', $token, ['expires' => $duracion, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
                 Usuario::guardarCookieToken($resultado->getIdUsuario(), $token);
             } else {
                 // Si entra sin marcar recuérdame, limpiamos la cookie
@@ -120,6 +127,8 @@ switch ($_POST['orden']) {
         break;
     case 'mostrarEstadisticas':
 
+        require __DIR__ . '/../includes/sesionApi.php';
+
         $usuario = Usuario::buscarPorId($_SESSION['idUsuario']);
 
         if ($usuario instanceof Usuario) {
@@ -155,6 +164,11 @@ switch ($_POST['orden']) {
                 'error' => 'El nombre no puede estar vacío.'
             ]);
 
+            break;
+        }
+
+        if (mb_strlen($nuevoNombre) > 50) {
+            echo json_encode(['error' => 'El nombre no puede superar los 50 caracteres.']);
             break;
         }
 
@@ -204,6 +218,11 @@ switch ($_POST['orden']) {
                 'error' => 'No se ha recibido ninguna imagen.'
             ]);
 
+            break;
+        }
+
+        if ($_FILES['avatar']['size'] > 2 * 1024 * 1024) {
+            echo json_encode(['error' => 'La imagen no puede superar los 2 MB.']);
             break;
         }
 
@@ -264,7 +283,7 @@ switch ($_POST['orden']) {
     case 'comprobarSesion':
 
         //Si hay sesión: 
-        
+
         if (isset($_SESSION['idUsuario']) && !empty($_SESSION['idUsuario'])) {
             echo json_encode([
                 'activa' => true,
@@ -283,7 +302,7 @@ switch ($_POST['orden']) {
             $usuarioCookie = Usuario::buscarPorCookie($_COOKIE['recuerdame_token']);
 
             if ($usuarioCookie instanceof Usuario) {
-                
+
                 $_SESSION['idUsuario'] = $usuarioCookie->getIdUsuario();
                 $_SESSION['email'] = $usuarioCookie->getEmail();
                 $_SESSION['nombreUsuario'] = $usuarioCookie->getNombreUsuario();

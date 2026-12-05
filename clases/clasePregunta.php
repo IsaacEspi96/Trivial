@@ -52,7 +52,7 @@ class Pregunta {
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al guardar la pregunta.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -76,7 +76,7 @@ class Pregunta {
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al cargar las respuestas.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -107,7 +107,7 @@ class Pregunta {
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al obtener las preguntas aleatorias.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -125,7 +125,7 @@ class Pregunta {
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al obtener el listado.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }    

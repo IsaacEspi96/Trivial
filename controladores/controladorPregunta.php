@@ -1,153 +1,52 @@
 <?php
-
 session_start();
+require_once '../includes/conexionBD.php';
+require __DIR__ . '/../includes/sesionApi.php';
 
-require_once '../clases/clasePregunta.php';
-require_once '../clases/claseRespuesta.php';
+function responder($datos)
+{
+    echo json_encode($datos);
+    exit;
+}
 
-switch ($_POST['orden']) {
+if (($_POST['orden'] ?? '') !== 'crearPregunta') {
+    responder(['error' => 'Orden no permitida.']);
+}
 
-    case 'crearPregunta':
+$idCategoria = intval($_POST['idCategoria'] ?? 0);
+$textos = [];
+foreach (['nombrePregunta', 'respuestaCorrecta', 'respuestaIncorrecta1', 'respuestaIncorrecta2', 'respuestaIncorrecta3'] as $campo) {
+    $texto = trim($_POST[$campo] ?? '');
+    if ($texto === '' || mb_strlen($texto) > 255) {
+        responder(['error' => 'Todos los campos son obligatorios y de 255 caracteres como máximo.']);
+    }
+    $textos[] = $texto;
+}
 
-        $idCategoria = intval($_POST['idCategoria'] ?? 0);
-        $nombrePregunta = trim($_POST['nombrePregunta'] ?? '');
+if ($idCategoria <= 0) {
+    responder(['error' => 'Selecciona una categoría.']);
+}
 
-        $respuestaCorrecta = trim($_POST['respuestaCorrecta'] ?? '');
-        $respuestaIncorrecta1 = trim($_POST['respuestaIncorrecta1'] ?? '');
-        $respuestaIncorrecta2 = trim($_POST['respuestaIncorrecta2'] ?? '');
-        $respuestaIncorrecta3 = trim($_POST['respuestaIncorrecta3'] ?? '');
+$conexion = conexionBD();
+if (is_array($conexion)) {
+    responder($conexion);
+}
 
-        // Comprobamos los datos
-        if (
-            $idCategoria <= 0 ||
-            $nombrePregunta === '' ||
-            $respuestaCorrecta === '' ||
-            $respuestaIncorrecta1 === '' ||
-            $respuestaIncorrecta2 === '' ||
-            $respuestaIncorrecta3 === ''
-        ) {
+try {
+    $conexion->beginTransaction();
 
-            echo json_encode([
-                'error' => 'La categoría, la pregunta y todas las respuestas son obligatorias.'
-            ]);
+    $consulta = $conexion->prepare("INSERT INTO pregunta (idCategoria, nombrePregunta) VALUES (?, ?)");
+    $consulta->execute([$idCategoria, array_shift($textos)]);
+    $idPregunta = (int)$conexion->lastInsertId();
 
-            break;
-        }
+    $consulta = $conexion->prepare("INSERT INTO respuesta (idPregunta, nombreRespuesta, correcta) VALUES (?, ?, ?)");
+    foreach ($textos as $i => $texto) {
+        $consulta->execute([$idPregunta, $texto, $i === 0 ? 1 : 0]);
+    }
 
-
-        /*
-     * ==========================================
-     * 1. CREAMOS LA PREGUNTA
-     * ==========================================
-     */
-
-        $pregunta = new Pregunta(
-            $idCategoria,
-            $nombrePregunta
-        );
-
-        $resultadoPregunta = $pregunta->guardar();
-
-
-        if (isset($resultadoPregunta['error'])) {
-
-            echo json_encode($resultadoPregunta);
-
-            break;
-        }
-
-
-        // Obtenemos el ID de la pregunta creada
-        $idPregunta = (int)$resultadoPregunta['exito_tecnico'];
-
-
-        /*
-     * ==========================================
-     * 2. CREAMOS LAS RESPUESTAS
-     * ==========================================
-     */
-
-        $respuestas = [
-            [
-                'texto' => $respuestaCorrecta,
-                'correcta' => 1
-            ],
-            [
-                'texto' => $respuestaIncorrecta1,
-                'correcta' => 0
-            ],
-            [
-                'texto' => $respuestaIncorrecta2,
-                'correcta' => 0
-            ],
-            [
-                'texto' => $respuestaIncorrecta3,
-                'correcta' => 0
-            ]
-        ];
-
-
-        foreach ($respuestas as $respuesta) {
-
-            $objRespuesta = new Respuesta(
-                null,
-                $idPregunta,
-                $respuesta['texto'],
-                $respuesta['correcta']
-            );
-
-
-            $resultadoRespuesta = $objRespuesta->insertar();
-
-
-            if (isset($resultadoRespuesta['error'])) {
-
-                echo json_encode($resultadoRespuesta);
-
-                break 2;
-            }
-        }
-
-
-        /*
-     * ==========================================
-     * 3. TODO CORRECTO
-     * ==========================================
-     */
-
-        echo json_encode([
-            'exito' => 'Pregunta creada correctamente.',
-            'idPregunta' => $idPregunta
-        ]);
-
-        break;
-
-
-
-    case 'obtenerPreguntasPorCategoria':
-
-        $idCategoria = intval($_POST['idCategoria'] ?? 0);
-        $limite = intval($_POST['limite'] ?? 10);
-
-        $preguntas = Pregunta::obtenerPorCategoria($idCategoria, $limite);
-
-        // Si ha devuelto un array de errores (formato ['error'=>...]) lo mandamos tal cual
-        if (isset($preguntas['error'])) {
-            echo json_encode($preguntas);
-            break;
-        }
-
-        // Convertimos cada objeto Pregunta en un array simple para poder mandarlo en JSON
-        $listado = [];
-        foreach ($preguntas as $p) {
-            $listado[] = [
-                'idPregunta' => $p->getIdPregunta(),
-                'idCategoria' => $p->getIdCategoria(),
-                'nombrePregunta' => $p->getNombrePregunta(),
-                'respuestas' => $p->getRespuestas()
-            ];
-        }
-
-        echo json_encode($listado);
-        break;
+    $conexion->commit();
+    responder(['exito' => 'Pregunta creada correctamente.', 'idPregunta' => $idPregunta]);
+} catch (PDOException $e) {
+    $conexion->rollBack();
+    responder(['error' => 'No se pudo guardar la pregunta. Comprueba que no exista ya.']);
 }

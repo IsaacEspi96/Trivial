@@ -36,7 +36,7 @@ class Categoria{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al guardar la categoría.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
 
                 $conexion = null;
@@ -65,7 +65,7 @@ class Categoria{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al obtener el listado de categorías.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
 
                 $conexion = null;
@@ -95,7 +95,7 @@ class Categoria{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al buscar la categoría.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
 
                 $conexion = null;
@@ -126,7 +126,7 @@ class Categoria{
                 }else{
                     $respuesta = [
                         'error' => 'No existe ninguna categoría con ese ID.',
-                        'error_tecnico' => $this->idCategoria
+
                     ];
                 }
 
@@ -135,7 +135,7 @@ class Categoria{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al eliminar la categoría.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
 
                 $conexion = null;

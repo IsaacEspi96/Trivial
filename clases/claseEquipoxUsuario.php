@@ -70,7 +70,7 @@ class EquipoxUsuario
             }
             return [
                 'error' => 'Ocurrió un error al unir al usuario con el equipo.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -92,7 +92,7 @@ class EquipoxUsuario
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al obtener los miembros del equipo.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -143,7 +143,7 @@ class EquipoxUsuario
 
             return [
                 'error' => 'Ocurrió un error al obtener la sala del usuario.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -300,7 +300,7 @@ class EquipoxUsuario
 
             return [
                 'error' => 'Ocurrió un error al abandonar la sala.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }

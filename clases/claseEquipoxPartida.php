@@ -53,7 +53,7 @@ class EquipoxPartida
 
             return [
                 'error' => 'Ocurrió un error al vincular el equipo con la partida.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }

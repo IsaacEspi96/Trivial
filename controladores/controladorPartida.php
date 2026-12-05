@@ -9,6 +9,13 @@ require_once '../clases/claseEquipoxPartida.php';
 require_once '../clases/clasePregunta.php';
 require_once '../clases/claseJuego.php';
 
+require __DIR__ . '/../includes/sesionApi.php';
+
+if (!in_array($_POST['orden'] ?? '', ['listar', 'buscar', 'crear', 'getEquipos', 'getJugadores', 'iniciar'], true)) {
+    echo json_encode(['error' => 'Orden no permitida.']);
+    exit;
+}
+
 
 switch ($_POST['orden']) {
 

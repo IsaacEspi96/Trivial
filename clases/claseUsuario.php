@@ -147,7 +147,7 @@ class Usuario
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al registrar el usuario.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -187,7 +187,7 @@ class Usuario
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al buscar el usuario.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -226,7 +226,7 @@ class Usuario
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al buscar el usuario por email.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -354,7 +354,7 @@ class Usuario
 
             return [
                 'error' => 'Ocurrió un error al actualizar el nombre.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -433,7 +433,7 @@ class Usuario
 
             return [
                 'error' => 'Ocurrió un error al actualizar el avatar.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }

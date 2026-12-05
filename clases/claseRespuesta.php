@@ -35,7 +35,7 @@ class Respuesta{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al guardar la respuesta.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
                 $conexion = null;
                 return $respuesta;
@@ -55,7 +55,7 @@ class Respuesta{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al obtener el listado.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
                 $conexion = null;
                 return $respuesta;
@@ -80,7 +80,7 @@ class Respuesta{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'No se pudo eliminar la respuesta.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
                 $conexion = null;
                 return $respuesta;
@@ -108,7 +108,7 @@ class Respuesta{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al editar la respuesta.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
                 $conexion = null;
                 return $respuesta;
@@ -129,7 +129,7 @@ class Respuesta{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al buscar la respuesta.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
                 $conexion = null;
                 return $respuesta;
@@ -158,7 +158,7 @@ class Respuesta{
             }catch(PDOException $error){
                 $respuesta = [
                     'error' => 'Ocurrió un error al obtener las respuestas de la pregunta.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
                 $conexion = null;
                 return $respuesta;

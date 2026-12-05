@@ -45,7 +45,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al guardar la partida.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -63,7 +63,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al obtener el listado.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -82,7 +82,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al buscar la partida.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -106,7 +106,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al editar la partida.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -128,7 +128,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "No se pudo eliminar la partida.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -164,7 +164,7 @@ class Partida
         } catch (PDOException $error) {
 
             return [
-                "error" => "ERROR REAL: " . $error->getMessage()
+                "error" => "No se pudo iniciar la partida."
             ];
         }
     }
@@ -186,7 +186,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al finalizar la partida.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -217,7 +217,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al buscar la partida en curso.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -238,7 +238,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al recuperar las salas abiertas.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -258,7 +258,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al recuperar las preguntas de la partida.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -281,7 +281,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al asignar la pregunta.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -301,7 +301,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al contar las preguntas.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -323,7 +323,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al contar las respuestas del usuario.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -355,7 +355,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al recuperar las partidas del usuario.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -379,7 +379,7 @@ class Partida
 
             return [
                 "error" => "Ocurrió un error al comprobar la pregunta.",
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -403,7 +403,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al asignar el equipo a la partida.",
-                "error_tecnico" => $error->getMessage()
+
             ];
         }
     }
@@ -424,7 +424,7 @@ class Partida
         } catch (PDOException $error) {
             return [
                 "error" => "Ocurrió un error al recuperar los equipos de la partida.",
-                "error_tecnico" => $error->getMessage()
+
             ];
         }
     }
@@ -436,7 +436,7 @@ class Partida
             return $conexion;
         }
         try {
-            $consulta = $conexion->prepare("SELECT DISTINCT u.idUsuario, u.nombreUsuario, u.email, e.idEquipo, e.nombreEquipo
+            $consulta = $conexion->prepare("SELECT DISTINCT u.idUsuario, u.nombreUsuario, e.idEquipo, e.nombreEquipo
             FROM equipoxpartida exp INNER JOIN equipoxusuario exu ON exp.idEquipo = exu.idEquipo INNER JOIN usuario u
                 ON exu.idUsuario = u.idUsuario INNER JOIN equipo e ON exu.idEquipo = e.idEquipo WHERE exp.idPartida = :idPartida
             ORDER BY e.nombreEquipo ASC, u.nombreUsuario ASC");

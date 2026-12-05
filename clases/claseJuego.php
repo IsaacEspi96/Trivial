@@ -30,7 +30,7 @@ class Juego
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al comprobar si perteneces a la partida.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -94,7 +94,7 @@ class Juego
             }
             return [
                 'error' => 'Ocurrió un error al preparar las preguntas de la partida.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -191,7 +191,7 @@ class Juego
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al cargar las preguntas.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }
@@ -320,7 +320,7 @@ class Juego
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al guardar la respuesta.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }

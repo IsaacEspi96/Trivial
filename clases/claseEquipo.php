@@ -43,7 +43,7 @@ class Equipo
             } catch (PDOException $error) {
                 $respuesta = [
                     'error' => 'Ocurrió un error al guardar el equipo.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
 
                 $conexion = null;
@@ -73,7 +73,7 @@ class Equipo
             } catch (PDOException $error) {
                 $respuesta = [
                     'error' => 'Ocurrió un error al obtener el listado de equipos.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
 
                 $conexion = null;
@@ -103,7 +103,7 @@ class Equipo
             } catch (PDOException $error) {
                 $respuesta = [
                     'error' => 'Ocurrió un error al buscar el equipo.',
-                    'error_tecnico' => $error->getMessage()
+
                 ];
 
                 $conexion = null;
@@ -135,7 +135,7 @@ class Equipo
                 } else {
                     $respuesta = [
                         'error' => 'No existe ningún equipo con ese ID.',
-                        'error_tecnico' => $this->idEquipo
+
                     ];
                 }
 
@@ -143,7 +143,7 @@ class Equipo
             } catch (PDOException $error) {
                 $respuesta = [
                     'error' => 'Ocurrió un error al eliminar el equipo.',
-                    'error_tecnico' => $error
+
                 ];
 
                 $conexion = null;

@@ -49,7 +49,7 @@ class RespuestaAlmacenada {
     } catch (PDOException $error) {
         return [
             'error' => 'Ocurrió un error al guardar la respuesta.',
-            'error_tecnico' => $error->getMessage()
+
         ];
     }
 }
@@ -79,7 +79,7 @@ class RespuestaAlmacenada {
         } catch (PDOException $error) {
             return [
                 'error' => 'Ocurrió un error al calcular los aciertos.',
-                'error_tecnico' => $error->getMessage()
+
             ];
         }
     }

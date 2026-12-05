@@ -1,3 +1,5 @@
+<?php require __DIR__ . '/includes/sesionPagina.php'; ?>
+
 <!DOCTYPE html>
 <html lang="es">
 
