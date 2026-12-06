@@ -7,7 +7,7 @@
 
         <div class="perfil-card">
 
-            <!-- CABECERA -->
+
             <div class="perfil-header">
                 <i class="bi bi-person-circle"></i>
                 Mi perfil
@@ -17,13 +17,13 @@
 
                 <div class="row align-items-center g-5">
 
-                    <!-- PERFIL -->
+
                     <div class="col-md-6 text-center">
 
-                        <!-- Nombre -->
+
                         <h1 id="nombre" class="nombre nombre-usuario"><?= e($usuario['nombre']) ?></h1>
 
-                        <!-- FOTO DE PERFIL -->
+
                         <div class="foto-container">
 
                             <img id="fotoPerfil"
@@ -31,7 +31,7 @@
                                 alt="Foto de perfil"
                                 class="avatar rounded-circle avatar-usuario">
 
-                            <!-- Botón lápiz -->
+
                             <button type="button"
                                 class="btn-foto"
                                 id="btnFoto"
@@ -40,7 +40,7 @@
                                 <i class="bi bi-pencil-fill"></i>
                             </button>
 
-                            <!-- Input oculto -->
+
                             <input type="file"
                                 id="inputFoto"
                                 accept="image/*"
@@ -48,7 +48,7 @@
 
                         </div>
 
-                        <!-- CAMBIAR NOMBRE -->
+
                         <div class="formulario-nombre">
 
                             <label for="nuevoNombre" class="form-label">
@@ -83,7 +83,7 @@
 
                     </div>
 
-                    <!-- ESTADÍSTICAS -->
+
                     <div class="col-md-6">
 
                         <div class="estadisticas">
@@ -111,7 +111,7 @@
                                 <strong><?= (int)$estadisticas['aciertos'] ?></strong>
                             </div>
 
-                            <!-- CREAR PREGUNTA -->
+
                             <div class="text-center mt-4">
                                 <button type="button"
                                     class="btn btn-play-kahoot"
@@ -134,7 +134,7 @@
 
     </div>
 
-    <!-- MODAL CREAR PREGUNTA -->
+
     <div class="modal fade"
         id="modalCrearPregunta"
         tabindex="-1"
@@ -161,7 +161,7 @@
 
                     <form id="formCrearPregunta">
 
-                        <!-- PREGUNTA -->
+
                         <div class="mb-4">
                             <label for="pregunta" class="form-label fw-semibold">
                                 <i class="bi bi-question-lg me-1"></i>
@@ -175,7 +175,7 @@
                                 required></textarea>
                         </div>
 
-                        <!-- CATEGORÍA -->
+
                         <div class="mb-4">
                             <label for="idCategoria" class="form-label fw-semibold">
                                 <i class="bi bi-folder-fill me-1"></i>
@@ -189,7 +189,7 @@
                             </select>
                         </div>
 
-                        <!-- RESPUESTA CORRECTA -->
+
                         <div class="mb-3">
                             <label for="respuestaCorrecta" class="form-label fw-semibold text-success">
                                 <i class="bi bi-check-circle-fill me-1"></i>
@@ -203,7 +203,7 @@
                                 required>
                         </div>
 
-                        <!-- RESPUESTAS INCORRECTAS -->
+
                         <div class="mb-3">
                             <label class="form-label fw-semibold text-danger">
                                 <i class="bi bi-x-circle-fill me-1"></i>

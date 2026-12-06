@@ -1,403 +1,304 @@
-/* ========================================= */
-/* PERFIL */
-/* ========================================= */
-
 .perfil-container {
-    width: 100%;
-    max-width: 1050px;
+  width: 100%;
+  max-width: 1050px;
 
-    margin: 0 auto;
+  margin: 0 auto;
 
-    padding: 40px 20px;
+  padding: 40px 20px;
 }
-
-
-/* ========================================= */
-/* TARJETA DEL PERFIL */
-/* ========================================= */
 
 .perfil-card {
-    background-color: #fff;
+  background-color: #fff;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 
-    overflow: hidden;
+  overflow: hidden;
 }
-
-
-/* ========================================= */
-/* CABECERA DEL PERFIL */
-/* ========================================= */
 
 .perfil-header {
-    background-color: var(--kahoot-purple);
+  background-color: var(--kahoot-purple);
 
-    color: white;
+  color: white;
 
-    padding: 20px;
+  padding: 20px;
 
-    text-align: center;
+  text-align: center;
 
-    font-size: 2rem;
+  font-size: 2rem;
 
-    font-weight: 700;
+  font-weight: 700;
 
-    text-shadow:
-        2px 2px 0 rgba(0, 0, 0, 0.2);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
 }
-
-
-/* ========================================= */
-/* CONTENIDO */
-/* ========================================= */
 
 .perfil-content {
-    padding: 45px;
+  padding: 45px;
 }
-
-
-/* ========================================= */
-/* NOMBRE */
-/* ========================================= */
 
 .nombre {
-    color: var(--kahoot-purple);
+  color: var(--kahoot-purple);
 
-    font-size: 2.5rem;
+  font-size: 2.5rem;
 
-    font-weight: 700;
+  font-weight: 700;
 
-    margin-bottom: 25px;
+  margin-bottom: 25px;
 }
-
-
-/* ========================================= */
-/* FOTO */
-/* ========================================= */
 
 .foto-container {
-    position: relative;
+  position: relative;
 
-    display: inline-block;
+  display: inline-block;
 }
-
 
 .avatar {
-    width: 180px;
-    height: 180px;
+  width: 180px;
+  height: 180px;
 
-    object-fit: cover;
+  object-fit: cover;
 
-    border: 6px solid white;
+  border: 6px solid white;
 
-    box-shadow:
-        0 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
-
-
-/* ========================================= */
-/* BOTÓN CAMBIAR FOTO */
-/* ========================================= */
 
 .btn-foto {
-    position: absolute;
+  position: absolute;
 
-    right: -5px;
-    bottom: 5px;
+  right: -5px;
+  bottom: 5px;
 
-    width: 52px;
-    height: 52px;
+  width: 52px;
+  height: 52px;
 
-    border: none;
+  border: none;
 
-    border-radius: 50%;
+  border-radius: 50%;
 
-    background-color: var(--kahoot-blue);
+  background-color: var(--kahoot-blue);
 
-    color: white;
+  color: white;
 
-    border-bottom: 5px solid var(--kahoot-blue-dark);
+  border-bottom: 5px solid var(--kahoot-blue-dark);
 
-    font-size: 24px;
+  font-size: 24px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    transition: all 0.2s ease;
+  transition: all 0.2s ease;
 }
-
 
 .btn-foto:hover {
-    background-color: #0f56ab;
+  background-color: #0f56ab;
 
-    color: white;
+  color: white;
 
-    transform: translateY(-3px);
+  transform: translateY(-3px);
 
-    box-shadow:
-        0 5px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
 }
-
 
 .btn-foto:active {
-    transform: translateY(3px);
+  transform: translateY(3px);
 
-    border-bottom: 2px solid var(--kahoot-blue-dark);
+  border-bottom: 2px solid var(--kahoot-blue-dark);
 }
-
-
-/* ========================================= */
-/* FORMULARIO NOMBRE */
-/* ========================================= */
 
 .formulario-nombre {
-    background-color: #f2f2f2;
+  background-color: #f2f2f2;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    padding: 20px;
+  padding: 20px;
 
-    max-width: 400px;
+  max-width: 400px;
 
-    margin: 25px auto 0;
+  margin: 25px auto 0;
 
-    box-shadow:
-        0 5px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
 }
-
 
 .formulario-nombre label {
-    color: var(--kahoot-purple);
+  color: var(--kahoot-purple);
 
-    font-weight: 600;
+  font-weight: 600;
 }
-
-
-/* ========================================= */
-/* INPUT */
-/* ========================================= */
 
 .formulario-nombre .form-control {
-    border-radius: 12px;
+  border-radius: 12px;
 
-    padding: 11px 15px;
+  padding: 11px 15px;
 
-    border: 2px solid #ddd;
+  border: 2px solid #ddd;
 }
-
 
 .formulario-nombre .form-control:focus {
-    border-color: var(--kahoot-blue);
+  border-color: var(--kahoot-blue);
 
-    box-shadow:
-        0 0 0 3px rgba(19, 104, 206, 0.15);
+  box-shadow: 0 0 0 3px rgba(19, 104, 206, 0.15);
 }
-
-
-/* ========================================= */
-/* BOTÓN CAMBIAR NOMBRE */
-/* ========================================= */
 
 .btn-perfil-cambiar {
-    background-color: var(--kahoot-green);
+  background-color: var(--kahoot-green);
 
-    color: white;
+  color: white;
 
-    font-weight: 700;
+  font-weight: 700;
 
-    border: none;
+  border: none;
 
-    border-bottom: 5px solid var(--kahoot-green-hover);
+  border-bottom: 5px solid var(--kahoot-green-hover);
 
-    border-radius: 12px;
+  border-radius: 12px;
 
-    padding: 10px 18px;
+  padding: 10px 18px;
 
-    transition: all 0.15s ease;
+  transition: all 0.15s ease;
 }
-
 
 .btn-perfil-cambiar:hover {
-    background-color: var(--kahoot-green-light);
+  background-color: var(--kahoot-green-light);
 
-    color: white;
+  color: white;
 
-    transform: translateY(-2px);
+  transform: translateY(-2px);
 }
-
 
 .btn-perfil-cambiar:active {
-    transform: translateY(3px);
+  transform: translateY(3px);
 
-    border-bottom-width: 2px;
+  border-bottom-width: 2px;
 }
-
-
-/* ========================================= */
-/* BOTÓN BORRAR */
-/* ========================================= */
 
 .btn-perfil-borrar {
-    background-color: var(--kahoot-red);
+  background-color: var(--kahoot-red);
 
-    color: white;
+  color: white;
 
-    font-weight: 700;
+  font-weight: 700;
 
-    border: none;
+  border: none;
 
-    border-bottom: 5px solid var(--kahoot-red-dark);
+  border-bottom: 5px solid var(--kahoot-red-dark);
 
-    border-radius: 12px;
+  border-radius: 12px;
 
-    padding: 10px 18px;
+  padding: 10px 18px;
 
-    transition: all 0.15s ease;
+  transition: all 0.15s ease;
 }
-
 
 .btn-perfil-borrar:hover {
-    background-color: #c91635;
+  background-color: #c91635;
 
-    color: white;
+  color: white;
 
-    transform: translateY(-2px);
+  transform: translateY(-2px);
 }
-
 
 .btn-perfil-borrar:active {
-    transform: translateY(3px);
+  transform: translateY(3px);
 
-    border-bottom-width: 2px;
+  border-bottom-width: 2px;
 }
-
-
-/* ========================================= */
-/* ESTADÍSTICAS */
-/* ========================================= */
 
 .estadisticas {
-    background-color: var(--kahoot-purple);
+  background-color: var(--kahoot-purple);
 
-    color: white;
+  color: white;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    padding: 30px;
+  padding: 30px;
 
-    min-height: 350px;
+  min-height: 350px;
 
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
-
 
 .estadisticas h2 {
-    font-size: 2rem;
+  font-size: 2rem;
 
-    font-weight: 700;
+  font-weight: 700;
 
-    text-align: center;
+  text-align: center;
 
-    margin-bottom: 30px;
+  margin-bottom: 30px;
 
-    text-shadow:
-        2px 2px 0 rgba(0, 0, 0, 0.2);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
 }
-
-
-/* ========================================= */
-/* ESTADÍSTICAS INDIVIDUALES */
-/* ========================================= */
 
 .estadistica {
-    display: flex;
+  display: flex;
 
-    justify-content: space-between;
+  justify-content: space-between;
 
-    align-items: center;
+  align-items: center;
 
-    border-radius: 12px;
+  border-radius: 12px;
 
-    padding: 15px;
+  padding: 15px;
 
-    margin-bottom: 15px;
+  margin-bottom: 15px;
 
-    font-size: 1.2rem;
+  font-size: 1.2rem;
 
-    font-weight: 600;
+  font-weight: 600;
 
-    box-shadow:
-        0 4px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
-
 
 .estadistica-victorias {
-    background-color: var(--kahoot-green);
+  background-color: var(--kahoot-green);
 }
-
 
 .estadistica-derrotas {
-    background-color: var(--kahoot-red);
+  background-color: var(--kahoot-red);
 }
-
 
 .estadistica-aciertos {
-    background-color: var(--kahoot-yellow);
+  background-color: var(--kahoot-yellow);
 
-    color: #333;
+  color: #333;
 }
 
-
-/* ========================================= */
-/* RESPONSIVE */
-/* ========================================= */
-
 @media (max-width: 768px) {
+  .perfil-container {
+    padding: 25px 15px;
+  }
 
-    .perfil-container {
-        padding: 25px 15px;
-    }
+  .perfil-content {
+    padding: 30px 20px;
+  }
 
+  .nombre {
+    font-size: 2rem;
+  }
 
-    .perfil-content {
-        padding: 30px 20px;
-    }
+  .avatar {
+    width: 150px;
+    height: 150px;
+  }
 
+  .estadisticas {
+    margin-top: 10px;
+  }
 
-    .nombre {
-        font-size: 2rem;
-    }
+  .formulario-nombre {
+    max-width: 100%;
+  }
 
+  .btn-perfil-cambiar,
+  .btn-perfil-borrar {
+    padding: 9px 12px;
 
-    .avatar {
-        width: 150px;
-        height: 150px;
-    }
-
-
-    .estadisticas {
-        margin-top: 10px;
-    }
-
-
-    .formulario-nombre {
-        max-width: 100%;
-    }
-
-
-    .btn-perfil-cambiar,
-    .btn-perfil-borrar {
-        padding: 9px 12px;
-
-        font-size: 0.9rem;
-    }
-
+    font-size: 0.9rem;
+  }
 }
