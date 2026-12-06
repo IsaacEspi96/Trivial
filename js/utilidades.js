@@ -30,13 +30,13 @@ function mostrarAviso(mensaje, tipo = "error") {
     }).appendTo("body");
   }
 
-  const icono = tipo === "exito" ? "fa-circle-check" : "fa-triangle-exclamation";
+  const icono = tipo === "exito" ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill";
 
   const $aviso = $(`
     <div class="toast aviso-kahoot aviso-${tipo}" role="alert" aria-live="assertive" aria-atomic="true">
       <div class="d-flex align-items-center">
         <div class="toast-body d-flex align-items-center gap-2">
-          <i class="fa-solid ${icono}"></i>
+          <i class="bi ${icono}"></i>
           <span></span>
         </div>
         <button type="button" class="btn-close btn-close-white me-3 ms-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>

@@ -60,8 +60,8 @@
 
 .btn-unirse {
     border: none;
-    border-bottom: 3px solid #1f6f09;
-    background-color: #26890c;
+    border-bottom: 3px solid var(--kahoot-green-hover);
+    background-color: var(--kahoot-green);
     color: white;
     font-weight: 600;
     border-radius: 8px;
@@ -69,34 +69,9 @@
 }
 
 .btn-unirse:hover {
-    background-color: #1f6f09;
+    background-color: var(--kahoot-green-hover);
     color: white;
     transform: translateY(-2px);
-}
-
-.modal-kahoot {
-    border: none;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-}
-
-.modal-kahoot-header {
-    background-color: var(--kahoot-purple);
-    color: white;
-    border-bottom: none;
-}
-
-.input-kahoot {
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-weight: 500;
-}
-
-.input-kahoot:focus {
-    border-color: var(--kahoot-purple);
-    box-shadow: 0 0 0 3px rgba(70, 23, 143, 0.15);
 }
 
 .jugador-host {

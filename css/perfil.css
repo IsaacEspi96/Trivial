@@ -119,7 +119,7 @@
 
     color: white;
 
-    border-bottom: 5px solid #0c4891;
+    border-bottom: 5px solid var(--kahoot-blue-dark);
 
     font-size: 24px;
 
@@ -149,7 +149,7 @@
 .btn-foto:active {
     transform: translateY(3px);
 
-    border-bottom: 2px solid #0c4891;
+    border-bottom: 2px solid var(--kahoot-blue-dark);
 }
 
 
@@ -225,7 +225,7 @@
 
 
 .btn-perfil-cambiar:hover {
-    background-color: #2bb00f;
+    background-color: var(--kahoot-green-light);
 
     color: white;
 
@@ -253,7 +253,7 @@
 
     border: none;
 
-    border-bottom: 5px solid #a9142d;
+    border-bottom: 5px solid var(--kahoot-red-dark);
 
     border-radius: 12px;
 
@@ -400,19 +400,4 @@
         font-size: 0.9rem;
     }
 
-}
-
-
-
-.modal-kahoot {
-    border: none;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-}
-
-.modal-kahoot-header {
-    background-color: var(--kahoot-purple);
-    color: white;
-    border-bottom: none;
 }

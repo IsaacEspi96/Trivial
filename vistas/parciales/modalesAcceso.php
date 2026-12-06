@@ -3,7 +3,7 @@
         <div class="modal-content border-dark">
             <div class="modal-header">
                 <h1 class="modal-title fs-5 fw-bold" id="loginModalLabel">
-                    <i class="fa-solid fa-right-to-bracket text-primary me-2"></i>Iniciar sesión
+                    <i class="bi bi-box-arrow-in-right text-primary me-2"></i>Iniciar sesión
                 </h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
@@ -37,7 +37,7 @@
         <div class="modal-content border-dark">
             <div class="modal-header">
                 <h1 class="modal-title fs-5 fw-bold" id="registroModalLabel">
-                    <i class="fa-solid fa-user-plus text-success me-2"></i>Registrarse
+                    <i class="bi bi-person-plus-fill text-success me-2"></i>Registrarse
                 </h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>

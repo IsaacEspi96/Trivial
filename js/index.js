@@ -6,16 +6,16 @@ function cargarRanking() {
       if (respuesta.exito && respuesta.ranking.length) {
         pintarRanking(respuesta.ranking);
       } else {
-        mostrarMensajeRanking("info", "fa-info-circle", "Aún no hay partidas registradas para mostrar el ranking.");
+        mostrarMensajeRanking("info", "bi-info-circle-fill", "Aún no hay partidas registradas para mostrar el ranking.");
       }
     })
-    .fail(() => mostrarMensajeRanking("danger", "fa-exclamation-triangle", "Error al cargar la clasificación."));
+    .fail(() => mostrarMensajeRanking("danger", "bi-exclamation-triangle-fill", "Error al cargar la clasificación."));
 }
 
 function mostrarMensajeRanking(tipo, icono, texto) {
   $("#ranking-container").html(`
     <div class="alert alert-${tipo} my-3">
-      <i class="fa-solid ${icono} me-2"></i>${texto}
+      <i class="bi ${icono} me-2"></i>${texto}
     </div>
   `);
 }
@@ -27,7 +27,7 @@ function iconoPosicion(posicion) {
     return `<span class="fw-bold text-muted">${posicion}</span>`;
   }
 
-  return `<i class="fa-solid fa-medal fa-lg" style="color: ${colores[posicion - 1]};" title="${posicion}º Puesto"></i>`;
+  return `<i class="bi bi-award-fill fs-4" style="color: ${colores[posicion - 1]};" title="${posicion}º Puesto"></i>`;
 }
 
 function pintarRanking(jugadores) {
@@ -57,11 +57,11 @@ function pintarRanking(jugadores) {
           <thead class="table-dark">
             <tr>
               <th>#</th>
-              <th class="text-start"><i class="fa-solid fa-user"></i><br>Jugador</th>
-              <th><i class="fa-solid fa-trophy text-warning"></i><br>Victorias</th>
-              <th><i class="fa-solid fa-xmark text-danger"></i><br>Derrotas</th>
-              <th><i class="fa-solid fa-bullseye text-success"></i><br>Aciertos</th>
-              <th><i class="fa-solid fa-medal text-info"></i><br>Efectividad</th>
+              <th class="text-start"><i class="bi bi-person-fill"></i><br>Jugador</th>
+              <th><i class="bi bi-trophy-fill text-warning"></i><br>Victorias</th>
+              <th><i class="bi bi-x-lg text-danger"></i><br>Derrotas</th>
+              <th><i class="bi bi-bullseye text-success"></i><br>Aciertos</th>
+              <th><i class="bi bi-award-fill text-info"></i><br>Efectividad</th>
             </tr>
           </thead>
           <tbody>${filas}</tbody>

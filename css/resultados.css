@@ -1,62 +1,19 @@
-/* ==========================================================================
-   VARIABLES DEL PROYECTO
-   ========================================================================== */
-
-:root {
-    --kahoot-purple: #46178f;
-    --kahoot-purple-dark: #35116f;
-    --kahoot-blue: #1368ce;
-    --kahoot-blue-dark: #0c4891;
-    --kahoot-red: #e21b3c;
-    --kahoot-yellow: #ffa602;
-    --kahoot-yellow-dark: #d88900;
-    --kahoot-green: #26890c;
-    --kahoot-green-hover: #1f6f09;
-
-    --background: #f2f2f2;
-    --text-dark: #333333;
-    --text-muted: #666666;
-    --white: #ffffff;
-}
-
-
-/* ==========================================================================
-   ESTILOS GENERALES
-   ========================================================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    font-family: 'Fredoka', sans-serif;
     background-color: var(--background);
     color: var(--text-dark);
     min-height: 100vh;
     padding: 30px 20px;
 }
 
-
-/* ==========================================================================
-   CONTENEDOR PRINCIPAL
-   ========================================================================== */
-
 .contenedor {
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    background-color: var(--white);
+    background-color: white;
     border-radius: 20px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
     overflow: hidden;
 }
-
-
-/* ==========================================================================
-   PANTALLA DE ESPERA
-   ========================================================================== */
 
 #pantalla-espera {
     padding: 70px 30px;
@@ -75,11 +32,6 @@ body {
     font-size: 1.1rem;
     margin-bottom: 35px;
 }
-
-
-/* ==========================================================================
-   LOADER
-   ========================================================================== */
 
 .loader {
     width: 65px;
@@ -103,11 +55,6 @@ body {
         transform: rotate(360deg);
     }
 }
-
-
-/* ==========================================================================
-   CABECERA DE RESULTADOS
-   ========================================================================== */
 
 #pantalla-resultados {
     padding: 40px;
@@ -138,11 +85,6 @@ body {
     border-bottom: 3px solid #eee;
 }
 
-
-/* ==========================================================================
-   TABLAS
-   ========================================================================== */
-
 .tabla-ranking {
     width: 100%;
     border-collapse: separate;
@@ -159,9 +101,6 @@ body {
 
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
 }
-
-
-/* Cabecera */
 
 .tabla-ranking thead th {
     background-color: var(--kahoot-purple);
@@ -186,9 +125,6 @@ body {
     border-top-right-radius: 12px;
 }
 
-
-/* Celdas */
-
 .tabla-ranking tbody td {
     padding: 16px 18px;
 
@@ -200,15 +136,10 @@ body {
     color: var(--text-dark);
 }
 
-
-/* Última fila */
-
 .tabla-ranking tbody tr:last-child td {
     border-bottom: none;
 }
 
-
-/* Hover */
 
 .tabla-ranking tbody tr {
     transition:
@@ -220,21 +151,11 @@ body {
     background-color: #f7f3ff;
 }
 
-
-/* ==========================================================================
-   COLUMNA DE POSICIÓN
-   ========================================================================== */
-
 .tabla-ranking tbody td:first-child {
     font-weight: 700;
     color: var(--kahoot-purple);
     width: 100px;
 }
-
-
-/* ==========================================================================
-   PUNTOS
-   ========================================================================== */
 
 .tabla-ranking td strong {
     color: var(--kahoot-green);
@@ -242,19 +163,11 @@ body {
     font-weight: 700;
 }
 
-
-/* ==========================================================================
-   EQUIPO / JUGADOR GANADOR
-   ========================================================================== */
-
 .tabla-ranking tr.top-team,
 .tabla-ranking tr.top-player {
     background-color: #fff7df !important;
     font-weight: 700;
 }
-
-
-/* Línea lateral amarilla */
 
 .tabla-ranking tr.top-team td:first-child,
 .tabla-ranking tr.top-player td:first-child {
@@ -262,18 +175,10 @@ body {
     font-size: 1.15rem;
 }
 
-
-/* Puntos del ganador */
-
 .tabla-ranking tr.top-team td strong,
 .tabla-ranking tr.top-player td strong {
     color: var(--kahoot-green);
 }
-
-
-/* ==========================================================================
-   BOTÓN VOLVER AL INICIO
-   ========================================================================== */
 
 .contenedor-boton {
     display: flex;
@@ -283,66 +188,6 @@ body {
     margin-top: 40px;
     padding-top: 10px;
 }
-
-
-/* Botón */
-
-.btn-inicio {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    min-width: 240px;
-
-    padding: 15px 28px;
-
-    background-color: var(--kahoot-blue);
-    color: white;
-
-    border: none;
-    border-bottom: 5px solid var(--kahoot-blue-dark);
-
-    border-radius: 12px;
-
-    font-family: 'Fredoka', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-
-    text-decoration: none;
-
-    box-shadow: 0 5px 10px rgba(19, 104, 206, 0.25);
-
-    transition: all 0.15s ease;
-}
-
-
-/* Hover */
-
-.btn-inicio:hover {
-    background-color: #0f56ab;
-    color: white;
-
-    transform: translateY(-3px);
-
-    box-shadow: 0 8px 15px rgba(19, 104, 206, 0.30);
-}
-
-
-/* Click */
-
-.btn-inicio:active {
-    transform: translateY(3px);
-
-    border-bottom-width: 2px;
-
-    box-shadow: 0 3px 6px rgba(19, 104, 206, 0.20);
-}
-
-
-/* ==========================================================================
-   RESPONSIVE
-   ========================================================================== */
 
 @media (max-width: 768px) {
 
@@ -384,16 +229,7 @@ body {
         font-size: 1rem;
     }
 
-    .btn-inicio {
-        width: 100%;
-        min-width: 0;
-    }
 }
-
-
-/* ==========================================================================
-   MÓVILES PEQUEÑOS
-   ========================================================================== */
 
 @media (max-width: 500px) {
 

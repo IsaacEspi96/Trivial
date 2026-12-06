@@ -1,10 +1,17 @@
 :root {
   --kahoot-purple: #46178f;
   --kahoot-blue: #1368ce;
+  --kahoot-blue-dark: #0c4891;
   --kahoot-red: #e21b3c;
+  --kahoot-red-dark: #a9142d;
   --kahoot-yellow: #ffa602;
+  --kahoot-yellow-dark: #d88900;
   --kahoot-green: #26890c;
   --kahoot-green-hover: #1f6f09;
+  --kahoot-green-light: #2bb00f;
+  --background: #f2f2f2;
+  --text-dark: #333333;
+  --text-muted: #666666;
 }
 
 body {
@@ -31,7 +38,7 @@ body {
   color: white;
   font-weight: 600;
   border: none;
-  border-bottom: 4px solid #0c4891;
+  border-bottom: 4px solid var(--kahoot-blue-dark);
   transition: all 0.2s ease;
 }
 
@@ -51,7 +58,7 @@ body {
 }
 
 .btn-kahoot-register:hover {
-  background-color: #2bb00f;
+  background-color: var(--kahoot-green-light);
   color: white;
   transform: translateY(-2px);
 }
@@ -125,7 +132,7 @@ body {
 }
 
 .btn-play-kahoot:hover {
-  background-color: #2bb00f;
+  background-color: var(--kahoot-green-light);
   color: white;
   transform: translateY(-3px);
   box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
@@ -173,10 +180,33 @@ body {
 
 .toast.aviso-error {
   background-color: var(--kahoot-red);
-  border-bottom: 5px solid #a9142d;
+  border-bottom: 5px solid var(--kahoot-red-dark);
 }
 
 .toast.aviso-exito {
   background-color: var(--kahoot-green);
   border-bottom: 5px solid var(--kahoot-green-hover);
+}
+
+.modal-kahoot {
+  border: none;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-kahoot-header {
+  background-color: var(--kahoot-purple);
+  color: white;
+  border-bottom: none;
+}
+
+.input-kahoot {
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 500;
+}
+
+.input-kahoot:focus {
+  border-color: var(--kahoot-purple);
+  box-shadow: 0 0 0 3px rgba(70, 23, 143, 0.15);
 }
