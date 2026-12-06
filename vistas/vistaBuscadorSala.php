@@ -5,7 +5,7 @@
 
     <main class="container py-4">
 
-        
+
         <div class="mb-4">
             <a href="index.php" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
@@ -15,14 +15,14 @@
             </a>
         </div>
 
-        
+
         <div id="contenedorCrearSala" class="text-center mb-5">
             <button type="button" class="btn btn-play-kahoot" data-bs-toggle="modal" data-bs-target="#modalCrearSala">
                 <span>+</span> Crear sala
             </button>
         </div>
 
-        
+
         <div id="contenedorSalas" class="row justify-content-center g-4">
             <div id="cargandoSalas" class="col-12 text-center">
                 <div class="spinner-border text-primary" role="status">
@@ -34,7 +34,7 @@
 
     </main>
 
-    
+
     <div class="modal fade" id="modalCrearSala" tabindex="-1" aria-labelledby="modalCrearSalaLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content modal-kahoot">
@@ -64,7 +64,7 @@
         </div>
     </div>
 
-    
+
     <div class="modal fade" id="modalAbandonarSala" tabindex="-1" aria-labelledby="modalAbandonarSalaLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content modal-kahoot text-center p-3">

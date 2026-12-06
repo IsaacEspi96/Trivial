@@ -23,7 +23,10 @@ $(document).on("click", "#botonAceptarRegistro", function () {
         $("#regNombre, #regEmail, #regPassword").addClass("is-invalid");
         return;
       }
-      $error.removeClass("text-danger").addClass("text-success").text(respuesta.exito);
+      $error
+        .removeClass("text-danger")
+        .addClass("text-success")
+        .text(respuesta.exito);
       $("#formRegistro")[0].reset();
       setTimeout(() => location.reload(), 1500);
     })

@@ -6,10 +6,20 @@ function cargarRanking() {
       if (respuesta.exito && respuesta.ranking.length) {
         pintarRanking(respuesta.ranking);
       } else {
-        mostrarMensajeRanking("info", "bi-info-circle-fill", "Aún no hay partidas registradas para mostrar el ranking.");
+        mostrarMensajeRanking(
+          "info",
+          "bi-info-circle-fill",
+          "Aún no hay partidas registradas para mostrar el ranking.",
+        );
       }
     })
-    .fail(() => mostrarMensajeRanking("danger", "bi-exclamation-triangle-fill", "Error al cargar la clasificación."));
+    .fail(() =>
+      mostrarMensajeRanking(
+        "danger",
+        "bi-exclamation-triangle-fill",
+        "Error al cargar la clasificación.",
+      ),
+    );
 }
 
 function mostrarMensajeRanking(tipo, icono, texto) {
@@ -49,8 +59,7 @@ function pintarRanking(jugadores) {
     )
     .join("");
 
-  $("#ranking-container")
-    .removeClass("text-center p-4 ranking-placeholder")
+  $("#ranking-container").removeClass("text-center p-4 ranking-placeholder")
     .html(`
       <div class="table-responsive">
         <table class="table table-striped table-hover align-middle mb-0 text-center">

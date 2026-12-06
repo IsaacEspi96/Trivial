@@ -3,7 +3,10 @@ $(document).ready(function () {
 
   const idPartida = $("body").attr("data-id-partida");
   const comprobar = () =>
-    peticion("controladorResultados", { orden: "comprobarEstado", idPartida }).done(function (respuesta) {
+    peticion("controladorResultados", {
+      orden: "comprobarEstado",
+      idPartida,
+    }).done(function (respuesta) {
       if (respuesta.terminada) location.reload();
     });
 

@@ -6,7 +6,10 @@ const ESTILOS_BOTON = [
   { color: "green", forma: "square" },
 ];
 
-const idPartida = parseInt(new URLSearchParams(window.location.search).get("idPartida"), 10);
+const idPartida = parseInt(
+  new URLSearchParams(window.location.search).get("idPartida"),
+  10,
+);
 let preguntas = [];
 let indice = 0;
 let bloqueado = false;
@@ -70,7 +73,10 @@ function mostrarPregunta() {
   const botones = pregunta.respuestas.map(function (respuesta, i) {
     const estilo = ESTILOS_BOTON[i % ESTILOS_BOTON.length];
 
-    return $("<button>", { type: "button", class: `btn-answer ${estilo.color}` })
+    return $("<button>", {
+      type: "button",
+      class: `btn-answer ${estilo.color}`,
+    })
       .attr("data-id-respuesta", respuesta.idRespuesta)
       .append($("<span>", { class: `shape ${estilo.forma}` }))
       .append(document.createTextNode(respuesta.nombreRespuesta));
@@ -116,7 +122,9 @@ function responder($boton) {
         }
       }, PAUSA_FEEDBACK);
     })
-    .fail(() => permitirReintento("No se pudo guardar la respuesta. Inténtalo de nuevo."));
+    .fail(() =>
+      permitirReintento("No se pudo guardar la respuesta. Inténtalo de nuevo."),
+    );
 }
 
 function permitirReintento(mensaje) {
@@ -127,7 +135,8 @@ function permitirReintento(mensaje) {
 
 function mostrarFeedback($boton, datos) {
   $("#respuestas .btn-answer").each(function () {
-    const esCorrecta = $(this).data("id-respuesta") === datos.idRespuestaCorrecta;
+    const esCorrecta =
+      $(this).data("id-respuesta") === datos.idRespuestaCorrecta;
     $(this).addClass(esCorrecta ? "correcta" : "atenuada");
   });
 
@@ -136,7 +145,11 @@ function mostrarFeedback($boton, datos) {
   }
 
   $("#feedback")
-    .text(datos.acierto ? "¡Correcto!" : "Respuesta incorrecta. La correcta está marcada.")
+    .text(
+      datos.acierto
+        ? "¡Correcto!"
+        : "Respuesta incorrecta. La correcta está marcada.",
+    )
     .removeClass("ok ko")
     .addClass(datos.acierto ? "ok" : "ko");
 }
@@ -158,5 +171,7 @@ function irAResultados() {
 function mostrarError(mensaje) {
   $("#respuestas").empty();
   $("#textoPregunta").text(mensaje);
-  $("#feedback").html('<a href="buscadorSala.php">Volver al buscador de salas</a>');
+  $("#feedback").html(
+    '<a href="buscadorSala.php">Volver al buscador de salas</a>',
+  );
 }

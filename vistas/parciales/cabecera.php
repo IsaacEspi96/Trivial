@@ -16,7 +16,9 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
                         <li><a class="dropdown-item" href="perfil.php"><i class="bi bi-person-fill text-primary me-2"></i>Perfil</a></li>
-                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
                         <li><a class="dropdown-item logout-item" href="#" id="botonCerrarSesion"><i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión</a></li>
                     </ul>
                 </div>

@@ -26,11 +26,13 @@ function mostrarAviso(mensaje, tipo = "error") {
   if (!$contenedor.length) {
     $contenedor = $("<div>", {
       id: "contenedorAvisos",
-      class: "toast-container position-fixed top-0 start-50 translate-middle-x p-3",
+      class:
+        "toast-container position-fixed top-0 start-50 translate-middle-x p-3",
     }).appendTo("body");
   }
 
-  const icono = tipo === "exito" ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill";
+  const icono =
+    tipo === "exito" ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill";
 
   const $aviso = $(`
     <div class="toast aviso-kahoot aviso-${tipo}" role="alert" aria-live="assertive" aria-atomic="true">
