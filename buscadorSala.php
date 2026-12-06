@@ -2,7 +2,7 @@
 require __DIR__ . '/includes/sesionPagina.php';
 
 $usuario = usuarioSesion();
-$titulo = 'Trivial - Lobby';
+$titulo = 'Trivialocal - Lobby';
 $estilos = ['buscadorSala'];
 $scripts = ['sala', 'cabecera'];
 

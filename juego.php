@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/includes/accesoPartida.php';
 
-$titulo = 'Trivial - Juego';
+$titulo = 'Trivialocal - Juego';
 $estilos = ['juego'];
 $scripts = ['juego'];
 

@@ -2,7 +2,7 @@
 require __DIR__ . '/includes/sesion.php';
 
 $usuario = usuarioSesion();
-$titulo = 'Triviagmático';
+$titulo = 'Trivialocal';
 $estilos = [];
 $scripts = ['index', 'cabecera'];
 

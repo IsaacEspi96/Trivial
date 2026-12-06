@@ -2,7 +2,7 @@
     <div class="container">
         <a class="navbar-brand" href="index.php">
             <img src="img/favicon/favicon.svg" alt="" class="me-2" style="height: 35px;">
-            TRIVIAGMÁTICO
+            TRIVIALOCAL
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
             <span class="navbar-toggler-icon"></span>

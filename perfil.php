@@ -3,7 +3,7 @@ require __DIR__ . '/includes/sesionPagina.php';
 
 $usuario = usuarioSesion();
 $estadisticas = Usuario::buscarPorId($_SESSION['idUsuario']);
-$titulo = 'Trivial - Perfil';
+$titulo = 'Trivialocal - Perfil';
 $estilos = ['perfil'];
 $scripts = ['perfil', 'cabecera'];
 
