@@ -1,8 +1,8 @@
 <?php
 
-require($_SERVER['DOCUMENT_ROOT'] . '/../vendor/autoload.php');
-$dotenv = Dotenv\Dotenv::createImmutable($_SERVER['DOCUMENT_ROOT'] . '/../', 'trivialocal.env');
-$dotenv->load();
+$raiz = dirname(__DIR__, 3);
+require $raiz . '/vendor/autoload.php';
+Dotenv\Dotenv::createImmutable($raiz, 'trivialocal.env')->load();
 
 function conexionBD()
 {

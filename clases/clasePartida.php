@@ -55,6 +55,11 @@ class Partida
             );
         }
 
+        if (self::contarPreguntas($idPartida) === 0) {
+            $conexion->rollBack();
+            return ['error' => 'No hay preguntas disponibles para jugar.'];
+        }
+
         self::consultar('UPDATE partida SET fechaInicio = NOW() WHERE idPartida = ? AND fechaInicio IS NULL', [$idPartida]);
         $conexion->commit();
 
