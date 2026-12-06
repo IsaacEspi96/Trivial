@@ -150,7 +150,7 @@ bDatosPass=""
 | Variable | Valor | Qué es |
 |---|---|---|
 | `bDatosServer` | `localhost` | Dónde está MySQL. Es el valor por defecto en Laragon y XAMPP |
-| `bDatos` | `triviagmatico` | Nombre de la base de datos creada al importar `sql/triviagmatico.sql` |
+| `bDatos` | `trivialocal` | Nombre de la base de datos creada al importar `sql/trivialocal.sql` o `schema.sql` |
 | `bDatosUser` | `root` | Usuario por defecto en Laragon y XAMPP |
 | `bDatosPass` | vacío | Contraseña por defecto en Laragon y XAMPP. Si has puesto una, escríbela aquí |
 
