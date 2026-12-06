@@ -55,6 +55,8 @@ Trivialocal es una aplicación web para jugar al trivial por equipos, con un est
 
 Todas las preguntas y respuestas se guardan en la base de datos local y se asignan a la partida al iniciarla, por lo que no se utilizan APIs de terceros. Al jugador nunca se le envía cuál es la respuesta correcta antes de que conteste.
 
+Si importas la base de datos `sql/trivialocal.sql`, la cual contiene datos de ejemplo, el usuario es "isaac@gmail.com" y la contraseña es "123456".
+
 ## Seguridad
 
 - Contraseñas guardadas con hash (bcrypt).
