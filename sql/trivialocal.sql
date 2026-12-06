@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 05, 2026 at 04:18 PM
+-- Generation Time: Dec 06, 2026 at 11:07 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `trivialocal`
 --
+CREATE DATABASE IF NOT EXISTS `trivialocal` DEFAULT CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci;
+USE `trivialocal`;
 
 -- --------------------------------------------------------
 
@@ -1394,7 +1396,8 @@ INSERT INTO `usuario` (`idUsuario`, `nombreUsuario`, `contrasena`, `email`, `ava
 (7, 'Javier', '1234', 'javier@test.com', NULL, NULL, 185, 27, 8),
 (8, 'Marta', 'qwer', 'marta@test.com', NULL, NULL, 67, 9, 13),
 (9, 'Alejandro', 'qwer', 'alejandro@test.com', NULL, NULL, 240, 41, 4),
-(10, 'Elena', 'hola', 'elena@test.com', NULL, NULL, 112, 16, 10);
+(10, 'Elena', 'hola', 'elena@test.com', NULL, NULL, 112, 16, 10),
+(14, 'Isaac', '$2y$10$Hgic/BEaxjUO6/A6tQxNLugplR19sibuvuFSagUreCiVEADK8N7qS', 'isaac@gmail.com', 'img/avatars/defaultProfile.jpeg', NULL, 0, 0, 0);
 
 --
 -- Indexes for dumped tables
@@ -1539,7 +1542,7 @@ ALTER TABLE `respuestaalmacenada`
 -- AUTO_INCREMENT for table `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `idUsuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `idUsuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- Constraints for dumped tables

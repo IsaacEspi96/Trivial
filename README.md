@@ -70,17 +70,15 @@ Si importas la base de datos `sql/trivialocal.sql`, la cual contiene datos de ej
 ## Configuración
 
 1. Instalar un entorno de desarrollo local compatible con PHP 8 que incluya Apache y MySQL 8 o superior, como Laragon o XAMPP.
-2. Crear una base de datos llamada `trivialocal` e importar `sql/trivialocal.sql` desde cualquier gestor de base de datos, como phpMyAdmin. Incluye las categorías y las preguntas.
+2. Importar `sql/schema.sql` desde cualquier gestor de base de datos, como phpMyAdmin. También puedes importar `sql/trivialocal.sql`, el cual viene con datos de ejemplo incluidos.
 3. Asegurarse de tener Composer instalado. Desde la carpeta del entorno local, ejecutar `composer require vlucas/phpdotenv` para instalar la dependencia necesaria.
 4. Crear un archivo `trivialocal.env` fuera de la carpeta pública, una carpeta por encima de la raíz del servidor web y al mismo nivel que la carpeta `vendor`, y rellenarlo con los datos de la base de datos (abajo hay una plantilla).
-5. Copiar el proyecto en la carpeta pública del entorno local, como `www` en Laragon, y comprobar que PHP puede escribir en `img/avatars/` para poder guardar los avatares.
-6. Acceder a Trivialocal desde el entorno local y registrar al menos dos usuarios.
+5. Copiar el proyecto en la carpeta pública del entorno local, como `www` en Laragon.
+6. Acceder a Trivialocal desde el entorno local.
 
 ## Probar con varios jugadores
 
 Para probar una partida completa estando solo, usar a la vez un navegador normal, una ventana de incógnito y otro navegador, con un usuario distinto en cada uno, ya que las ventanas normales del mismo navegador comparten sesión.
-
-También se puede jugar desde otros dispositivos de la misma red entrando a `http://IP-del-equipo/trivialocal`, y puede ser necesario permitir la conexión en el cortafuegos.
 
 ## Estructura del proyecto
 
@@ -100,6 +98,7 @@ trivialocal/
 ├── js/
 ├── img/
 │   ├── avatars/
+|   ├── screenshots/
 │   └── favicon/
 └── sql/
 ```
@@ -142,11 +141,20 @@ La carpeta `includes/` contiene la conexión a la base de datos (una única cone
 ## Plantilla para trivialocal.env
 
 ```env
-bDatosServer=""
+bDatosServer="localhost"
 bDatos="trivialocal"
-bDatosUser=""
+bDatosUser="root"
 bDatosPass=""
 ```
+
+| Variable | Valor | Qué es |
+|---|---|---|
+| `bDatosServer` | `localhost` | Dónde está MySQL. Es el valor por defecto en Laragon y XAMPP |
+| `bDatos` | `triviagmatico` | Nombre de la base de datos creada al importar `sql/triviagmatico.sql` |
+| `bDatosUser` | `root` | Usuario por defecto en Laragon y XAMPP |
+| `bDatosPass` | vacío | Contraseña por defecto en Laragon y XAMPP. Si has puesto una, escríbela aquí |
+
+> Estos valores son los de un entorno local con Laragon o XAMPP. En un servidor real, usa un usuario propio con contraseña y permisos únicamente sobre la base de datos del proyecto.
 
 ## Datos
 
